@@ -133,10 +133,13 @@ def summary(scores: dict, pos: set) -> dict:
     sn = [scores[h] for h in order if h not in pos]
     budget = 0.0 if len(sn) < 100 else 0.01
     ranked = sorted(scores, key=lambda h: -scores[h])
-    rank = {h: 1 + sum(1 for x in scores.values() if x > scores[h]) for h in pos if h in scores}
+    # [best, worst] rank: a positive tied with others could be anywhere in the tie
+    rank = {h: [1 + sum(1 for x in scores.values() if x > scores[h]), sum(1 for x in scores.values() if x >= scores[h])]
+            for h in pos if h in scores}
     return {"positives": len(sp), "negatives": len(sn), "fp_budget_fpr": budget,
             "recall_at_budget": recall_at_fpr(sp, sn, budget), "positive_ranks": rank,
-            "metrics": score_metrics(sp, sn, BOOT, SEED), "top10": [[h, scores[h], h in pos] for h in ranked[:10]]}
+            "metrics": score_metrics(sp, sn, BOOT, SEED), "top10": [[h, scores[h], h in pos] for h in ranked[:10]],
+            "all_scores": {h: scores[h] for h in order}}
 
 
 def main() -> int:

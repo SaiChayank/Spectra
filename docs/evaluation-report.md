@@ -309,3 +309,43 @@ Capture: one Linux laptop's own traffic on its Wi-Fi interface (a client, not a 
 **Beacon scorer v2a1, frozen** (`scripts/bench_beacon_v2_own.py` -> `docs/evidence/2026-11-18/own-network/beacon-v2a1-own-72h.json`): pairs with >= 20 flows per day 49 / 45 / 39, of which **16 / 13 / 14 score >= 0.8**, i.e. about a third of the eligible pairs are false alerts every day, and **8 destinations alert on all three days**. By the private detail, about 30 of the 43 alerting pair-days are destinations without a server name (keyed by IP), the rest are periodic application services such as weather widgets, update checks and assistant/IDE back ends.
 
 What it shows: the same ceiling as set B (§19), now on real traffic. Periodic benign services fire the timing scorer daily, and they are stable from day to day (8 of them every day). That stability is the opening for the next step: learning per site which destinations are periodic and expected (docs/35 E6), and corroborating timing with other evidence before alerting (E2.2, E4). Any such design is to be preregistered and judged on data not used here; this capture is spent for tuning that step and stays a measurement.
+
+## 21. E22 rare destination: held-out set A, CIC-2018 infiltration days (2026-11-27): ANECDOTAL, cannot pass
+
+Protocol: `ci/prereg/e22.json`, frozen 2026-11-20 before any rarity score existed. Amendments, all committed before any held-out scoring:
+- **A1:** the labels and a seeded sample of 40 clean hosts per day.
+- **A2:** the RITA mapping, which uses RITA's own `final_score`.
+- **A3:** the Suricata mapping, which counts distinct ET-rule signatures per source host.
+
+Scorer `backend/spectra/modules/corr/rarity.py`; per host it takes the maximum over destinations of (1 / number of internal hosts that used the destination) × min(1, distinct hours / 3). Bench `backend/scripts/bench_rarity_e22.py`; evidence `docs/evidence/2026-11-27/e22/`. One positive per day, so by the prereg's own rule this set is **ANECDOTAL** and cannot count toward the gate. The confidence intervals below rest on a single positive and say little. The owner decided on 2026-11-26 that E22 stays off and feeds E4 fusion (docs/35).
+
+Hosts are ranked out of 41 per day (40 sampled plus the victim). A rank written as a range means a tie: the victim could sit anywhere in it.
+
+| Day (victim) | E22 rarity | B1 unique-destination count | B2 RITA v5.1.2 | B3 Suricata ET rules |
+|---|---|---|---|---|
+| Wed 28-02 (172.31.69.24): rank | 1-6 (tied with 5 clean hosts at 1.0) | 7 | 13 | 2 |
+| Wed: ROC-AUC [95 % CI] | 0.938 [0.89, 0.99] | 0.850 | 0.700 | **0.975** |
+| Thu 01-03 (172.31.69.13): rank | 1-6 (tied with 5 clean hosts at 1.0) | **1** | 4 | **1** |
+| Thu: ROC-AUC | 0.938 [0.89, 0.99] | **1.000** | 0.925 | **1.000** |
+| Recall at zero false hosts, Wed / Thu | 0 / 0 | 0 / 1 | 0 / 0 | 0 / 1 |
+| E22 alerts at the fixed 0.5 threshold, Wed / Thu | victim + 17 clean / victim + 24 clean | | | |
+
+**What it shows:**
+- **Victim evidence:** on both days the victim's top destinations included the attacker address 13.58.225.34 as a destination no other host used, contacted in 4-5 distinct hours.
+- **Ties:** E22 gives the same top score (1.0) to 5 of the 40 clean hosts on each day.
+- **False alerts at 0.5:** the fixed threshold flags 17-24 of 40 clean hosts, which is far too many for a stand-alone alert.
+- **Comparison:** E22 never beats the best baseline. On Thursday the trivial B1 rule and Suricata both put the victim alone at rank 1, and on Wednesday Suricata ranks it 2nd.
+- **Host 172.31.69.13 on Wednesday,** the day before its documented infection (a clean host that day): E22 0.33, rank 19-40.
+
+**Dev day (CIC-2018 Bot, seen data, not evidence):** 10 bots all used the same command server, so that destination is not rare.
+- E22 ROC-AUC 0.575.
+- B1 0.81.
+- RITA 0.94, with recall 0.9 at zero false hosts.
+- Suricata 0.945.
+
+**Data notes:**
+- **Damaged captures:** Zeek stopped at damaged packets in three Wednesday captures (172.31.67.82 with an invalid packet length; 172.31.69.15 and 172.31.69.21 with cut-off tails). Everything before the damage is kept by every tool.
+- **RITA first-seen:** each day is imported into RITA on its own, so RITA's first-seen score is 0 by construction.
+- **Runner bugs:** the Zeek/Suricata runner had two bugs, both fixed before any scoring. File names with spaces (the victims' captures) were skipped, and Suricata outputs of 8 hosts sampled on both days collided in one folder.
+
+**Verdict:** a weak ranking signal, not a detector. It is kept as fusion evidence; the flag stays off. Set B (CIC-IDS2017) has not been run; the owner must register to download it.
