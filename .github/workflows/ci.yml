@@ -13,8 +13,8 @@ jobs:
       matrix:
         python: ["3.11", "3.13"]
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
       - run: uv venv --python ${{ matrix.python }} .venv
       - run: uv pip install --require-hashes -r backend/requirements.lock
       - run: .venv/bin/ruff check backend/spectra backend/tests
@@ -23,23 +23,23 @@ jobs:
   security:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           fetch-depth: 0
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: uv venv .venv && uv pip install --require-hashes -r backend/requirements.lock
       - run: .venv/bin/pip-audit -r backend/requirements.lock --disable-pip --no-deps
       # licence allowlist (security/license-policy.json): fails on an unknown or
       # copyleft licence with no exception; a *pending* exception is printed
       - run: .venv/bin/python backend/scripts/check_licenses.py --frontend --json license-report.json
-      - uses: gitleaks/gitleaks-action@v2
+      - uses: gitleaks/gitleaks-action@v3
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
   sast:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: astral-sh/setup-uv@v5
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v7
       # custom rule: no packet-payload access outside backend/spectra/parse/
       # (the rule is tested against annotated fixtures, then run as a gate)
       - run: uvx semgrep@1.184.0 --metrics=off --test security/semgrep
@@ -53,7 +53,7 @@ jobs:
       # Bandit: HIGH severity gates; the triaged Medium/Low report is kept as an artifact
       - run: uvx bandit@1.9.4 -r backend/spectra backend/scripts -lll
       - run: uvx bandit@1.9.4 -r backend/spectra backend/scripts -f json -o bandit.json || true
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: sast-reports
           path: |
@@ -65,8 +65,8 @@ jobs:
       run:
         working-directory: frontend
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
@@ -83,13 +83,13 @@ jobs:
     # virtualenv on two Pythons and exercises the real server (docs/runbook.md)
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: "22"
           cache: npm
           cache-dependency-path: frontend/package-lock.json
-      - uses: astral-sh/setup-uv@v5
+      - uses: astral-sh/setup-uv@v7
       - run: scripts/build_release.sh
       - run: python3 scripts/smoke_install.py backend/dist/spectra-*.whl --python 3.13
       - run: python3 scripts/smoke_install.py backend/dist/spectra-*.whl --python 3.11
@@ -115,7 +115,7 @@ jobs:
       - run: >
           docker run --rm -v /var/run/docker.sock:/var/run/docker.sock aquasec/trivy:0.58.1
           image --scanners vuln --severity HIGH,CRITICAL --ignore-unfixed --exit-code 1 spectra:ci
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: release-wheel-and-sbom
           path: |
