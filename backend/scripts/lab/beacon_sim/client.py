@@ -17,11 +17,12 @@ import time
 from concurrent.futures import ThreadPoolExecutor
 
 sys.path.insert(0, os.path.dirname(__file__))
-import simsched as S  # noqa: E402
+import importlib  # noqa: E402
 
 idx, dur = int(os.environ["HOST_IDX"]), int(os.environ["DURATION_S"])
 man = json.load(open("/out/manifest.json"))
 host = man["hosts"][idx]
+S = importlib.import_module(man.get("events_module", "simsched"))  # set C: setc
 name = f"host-{idx:02d}"
 ctx = ssl.SSLContext(ssl.PROTOCOL_TLS_CLIENT)
 ctx.check_hostname, ctx.verify_mode = False, ssl.CERT_NONE
