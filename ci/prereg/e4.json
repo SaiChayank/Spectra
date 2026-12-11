@@ -1,0 +1,41 @@
+{
+ "name": "E4.0 evidence fusion of the two ranking aids, beacon (E21) x rarity (E22) (preregistration)",
+ "status": "FROZEN - approved by the owner in chat 2026-12-11; at freeze time no fusion code existed and no fused quantity had been computed on any data; set C did not exist",
+ "frozen": "2026-12-11",
+ "plan_ref": "docs/35_threat_engine_plan.md section 7 (E4). This is a first step, E4.0: only E21 and E22 exist, both judged 'ranking aid, not detector' (evaluation report sections 18, 19, 21). It CANNOT satisfy the E4 engine gate of docs/35, which needs a lab corpus of real C2 frameworks, held-out public data and the owner-network alert budget; the report must say so whatever the result.",
+ "hypothesis": "Timing alone fires on benign periodic services (set B section 19, own network section 20); rarity alone fires on hosts that visit rare sites over several hours (set A section 21). Requiring both on the SAME destination removes popular periodic services and rare non-periodic browsing, and keeps a host that calls a destination only it uses, at a regular rhythm, for hours.",
+ "fusion": {
+  "inputs": "per (host h, destination d) in one window, destination key = lower-cased SNI else destination IP (E21 = E22 key): b(h,d) = E21 beacon score, scorer v2a1 exactly as frozen in ci/prereg/e21.json, evaluated at the end of the window, 0 when it gives no verdict; r(h,d) = E22 pair score s(h,d) exactly as ci/prereg/e22.json, 0 when the pair has < 2 flows",
+  "pair_score": "f(h,d) = sqrt(b * r)  (geometric mean: high only when both are high; no weight to fit)",
+  "host_score": "max over d of f(h,d); evidence = top 3 destinations with b, r, prevalence, hours, flows",
+  "alert_rule": "host alerts iff some destination has b >= 0.8 AND r >= 0.5, i.e. both components' already frozen thresholds on the same destination; reported beside the ranking",
+  "minimum_evidence": "N >= 10 internal hosts with external traffic in the window (from E22), else no verdict",
+  "constants": "none new: every number above comes from the frozen E21 or E22 preregistration; nothing is fitted on any data",
+  "allow_list": "EMPTY for every gate run",
+  "known_consequences": [
+   "a benign periodic service used by one host only (a personal app or widget) looks exactly like a positive: both components are high by construction; set C includes such hosts so the size of this failure is measured, not hidden",
+   "C2 shared by many infected hosts is not rare and is missed (E22 limit)",
+   "jittered or slow C2 that E21 cannot see is missed even when rare (E21 limit); fusion only removes false positives, it cannot add recall over E21 alone"
+  ],
+  "metadata_only": "uses only the outputs of E21 and E22, which use flow timestamps, sizes, 5-tuples and SNI; no payload bytes"
+ },
+ "baselines": {
+  "E21_alone": "host score = max b(h,d)",
+  "E22_alone": "host score = max r(h,d)",
+  "B1_trivial": "as in e22.json",
+  "B2_rita": "RITA v5.1.2 final_score per host, mapping as e22.json amendment A2"
+ },
+ "evaluation": {
+  "unit": "host-window",
+  "dev_only": "CIC-IDS2018 Bot day (already seen by both components): used only to test the code; its numbers are reported in their own row and never in the gate",
+  "held_out": {
+   "set_C": "NEW lab simulator run (backend/scripts/lab/beacon_sim, extended), designed and fixed by amendment BEFORE any traffic is generated, generated after freezing, never seen by E21 or E22: 24 client hosts, 10 h, one window. Positives: 10 hosts, each beaconing to its own server (interval and jitter from the set B grid, seeded). Negatives: 14 hosts. All 24 hosts use shared periodic services (update check, telemetry, time sync; popular and periodic) and browse a Zipf-popular pool of sites that includes rare sites revisited in >= 3 distinct hours (rare, not periodic). 2 negative hosts also poll their own personal periodic service (rare and periodic, the known failure case). SIMULATED: the result bounds the implementation on idealised traffic and says nothing about real C2 or real networks; its outcome is largely set by the simulator design, which is why that design is frozen first.",
+   "set_B_e22": "CIC-IDS2017 Friday (Ares) + Monday, when the owner downloads it: scored with the same code, reported as ANECDOTAL (about 5 positives)",
+   "own_network": "NOT usable: one host, so N < 10 and E22 gives no verdict (section 20)"
+  },
+  "metrics": "per detector: recall of positive hosts at <= 1 false host in the window (tie-aware: a positive tied with negatives takes the worst rank), ROC-AUC with seeded bootstrap 95 % CI (seed 1337, 1000), hosts alerting under the alert rule (true / false)",
+  "gate_set_C": "PASS iff (1) fused recall at <= 1 false host >= 0.8, and (2) it is strictly greater than each of E21_alone, E22_alone and B2_rita at the same budget. Otherwise the report says fusion E4.0 is a ranking aid, and nothing is enabled by default. Either way this is a step gate, not the E4 engine gate.",
+  "reporting": "every number of every detector on every set, including failures; set C labelled SIMULATED in every table"
+ },
+ "amendments": []
+}
