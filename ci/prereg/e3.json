@@ -1,0 +1,77 @@
+{
+ "name": "E3 supervised flow model, judged on held-out malware families (preregistration)",
+ "status": "FROZEN - approved by the owner in chat 2026-12-12 (held-out source, captures, usefulness floor, dropped time order, era-matched benign). At freeze time no E3 training code existed and no held-out capture had been downloaded.",
+ "frozen": "2026-12-12",
+ "plan_ref": "docs/35_threat_engine_plan.md section 6 (E3). Output is one evidence signal for E4, never an alert on its own. Motivation: evaluation report section 16 (random forest AUC 0.93-0.98 on held-out CTU families vs isolation forest 0.73-0.77) and section 22 (timing x rarity cannot separate a private periodic service from a private C2 channel).",
+ "note": "Every choice below is fixed before training. Nothing is tuned on held-out data. Any change after the held-out data is read needs a committed amendment with its reason, reported next to the original result.",
+ "model": {
+  "features": "the existing 39 flow features; sha256 of the newline-joined FEATURE_NAMES = 7d0790b7076bd52278037619bd29291b21d6ca06bc9b9811a87e8da4ed35d710; sha256 of spectra/features/extractor.py = 2f9b37c052e78d39c6c520e8b21a403e2d3c4485ce656c8a2d28b86849913c81; no new features in this step",
+  "learner": "sklearn HistGradientBoostingClassifier with library defaults except random_state=1337 and class_weight='balanced'; no hyperparameter search",
+  "baseline_same_features": "sklearn RandomForestClassifier(n_estimators=300, random_state=1337, class_weight='balanced'), as in section 16",
+  "calibration": "isotonic, fitted on a time-later slice of the TRAINING data only (last 20 % of each training capture by flow start time)",
+  "operating_threshold": "probability at which the calibration slice's benign flows reach 1 % false positives; fixed before the held-out data is read",
+  "output": "calibrated probability per flow; host score = max over the host's flows (reported, not gated)"
+ },
+ "data": {
+  "training": "all data already seen in earlier phases: CTU-13 captures used in section 16 with CTU-Normal 2017 benign, HIKARI-2021/2022, CSE-CIC-IDS2018 Bot day. Labels as in the earlier phases.",
+  "held_out": "Source: Stratosphere Lab (Malware Capture Facility Project, https://mcfp.felk.cvut.cz/publicDatasets/), owner decision 2026-12-11. Requirements: (1) every held-out family appears in NO training capture; (2) benign traffic is from the same year as the malicious traffic (era-matched); the published benign captures are on a different host network from the malware captures, so network matching is NOT possible and is reported as a confound; (3) every held-out capture is named and SHA-256 hashed in a data-only amendment BEFORE any feature is extracted from it; (4) no held-out capture was read by any earlier phase (checked by file size and hash against the local CTU-Normal files).",
+  "flow_caps": "at most 20,000 flows per class per capture, sampled with seed 1337 before any model sees them (as section 16)",
+  "held_out_selected": {
+   "status": "APPROVED by the owner 2026-12-12",
+   "malicious_families": {
+    "TrickBot": [
+     "CTU-Malware-Capture-Botnet-261-1 (2017-03-14..05-16, 204M)",
+     "CTU-Malware-Capture-Botnet-327-1 (2017-12-30..2018-02-02, 197M)"
+    ],
+    "Dridex": [
+     "CTU-Malware-Capture-Botnet-218-1 (2017-01-25..02-13, 79M)",
+     "CTU-Malware-Capture-Botnet-322-1 (2017-12-18..2018-01-29, 309M)",
+     "CTU-Malware-Capture-Botnet-326-1 (2017-12-28..2018-01-30, 193M)",
+     "CTU-Malware-Capture-Botnet-346-1 (2018-03-01..03-28, 223M, via a proxy)"
+    ],
+    "Emotet": [
+     "CTU-Malware-Capture-Botnet-264-1 (2017-06-05..06-24, 83M)"
+    ],
+    "Cobalt": [
+     "CTU-Malware-Capture-Botnet-345-1 (2018-03-01..03-28, 143M, the only one with labeled flows)"
+    ],
+    "HTBot": [
+     "CTU-Malware-Capture-Botnet-348-1 (2018-03-08..03-28, 804M)"
+    ]
+   },
+   "benign_era_matched": [
+    "CTU-Normal-22 (2017-05-02, 1.6G)",
+    "CTU-Normal-25 (2017-04-25, 482M)",
+    "CTU-Normal-29 (2017-05-01, 436M)",
+    "CTU-Normal-30 (2017-05-01, 833M)",
+    "CTU-Normal-31 (2017-05-01/02, 725M)",
+    "CTU-Normal-32 (2017-05-02, 822M)"
+   ],
+   "excluded": "CTU-Normal-20, 21, 23, 24, 26, 28 are already in training (size match); CTU-Normal-27 has the same timeline text as 28 and may overlap it; captures under 5M (WannaCry 252-1, Dyreza 234-1, Ramnit 343-1) are too small for 20,000-flow samples and are reported only if used at all; BitCoinMiner 347-1 and Adload 349-1 are not C2 malware and are left out",
+   "labels": "capture-level: every flow from the named infected host is malicious (as CTU-13 in section 16); the infected host also makes ordinary Windows traffic, so recall is a lower bound. 345-1's labeled flows are used as a check of how much of an infected host's traffic is labelled malicious.",
+   "licence": "folder Disclaimer: 'You are free to use these files as long as you reference this project and the authors as follows: Garcia, Sebastian. Malware Capture Facility Project. Retrieved from https://stratosphereips.org'; 218-1 and 261-1 carry no disclaimer text",
+   "download": "about 2.0 GB malicious + 4.9 GB benign"
+  }
+ },
+ "evaluation": {
+  "unit": "flow (gate); host (reported)",
+  "primary_metric": "recall at 1 % FPR on each held-out family against its matched benign, spectra.eval.metrics.recall_at_fpr (ties never split), 95 % percentile CI from 1000 bootstrap resamples, seed 1337, positives and negatives resampled separately",
+  "secondary": "ROC-AUC with CI; recall at the fixed operating threshold and the false-positive rate it actually gives on held-out benign; same numbers for the random forest and the isolation forest",
+  "gate": "PASS iff on at least 2 held-out families BOTH (a) the gradient-boosted model's recall at 1 % FPR exceeds the isolation forest's with the 95 % CI of the paired bootstrap difference above 0, AND (b) its recall at 1 % FPR is at least 0.5. (a) is the docs/35 exit; (b) is added so that a pass also means usable recall.",
+  "baselines": "isolation forest as deployed (section 6.1 of the paper), random forest on the same features, Suricata 7.0.8 + ET Open (ET rules only) on the same held-out captures",
+  "confound_checks_reported_not_gated": [
+   "ablation without TLS, SNI, ALPN, handshake-timing and port features (as section 16)",
+   "era probe: a model trained to separate benign traffic of two different years; an AUC well above 0.5 means capture conditions alone are learnable and the result must be read with that caveat",
+   "per-family results are always shown; no pooled headline number"
+  ],
+  "reporting": "the result is reported whether it passes or fails, in docs/evaluation-report.md and the model card"
+ },
+ "open_decisions": [],
+ "amendments": [],
+ "owner_decisions": [
+  "2026-12-11: held-out source (A) Stratosphere Lab malware captures + matching normal captures",
+  "2026-12-11: usefulness floor kept: gate part (b), recall >= 0.5 at 1 % FPR",
+  "2026-12-12: held-out captures approved (5 families, 6 benign); strict time order dropped; era-matched, not network-matched, benign accepted and reported as a confound"
+ ],
+ "time_order": "Requirement dropped (owner approved 2026-12-12): the Stratosphere captures (2017-2018) are OLDER than parts of the training data (HIKARI 2021/2022), so a strict time split is impossible without removing HIKARI and CIC-2018 from training. The split is by family; the era-matched benign and the era probe are the guard against capture-condition effects."
+}
