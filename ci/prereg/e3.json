@@ -82,6 +82,48 @@
    "host_score": "max calibrated HGB probability per held-out capture (one named host per capture); reported, not gated",
    "label_check_345": "the share of 192.168.1.121 flows whose Label contains 'Botnet' / 'Normal' / other in 2018-04-03_win11-copy.binetflow.labeled; the file is hashed in the data amendment like the pcaps",
    "training_only_dry_run": "bench_e3.py --train-only was run on the training data (which is not held out) to check the pipeline: 313,701 training and 78,426 calibration flows; threshold 0.2698 (0.45 % benign FPR on the calibration slice); era probe ROC-AUC 0.9965. No held-out file was read."
+  },
+  {
+   "id": "E3-A2",
+   "date": "2026-12-12",
+   "note": "Data-only amendment. SHA-256 and byte size of every held-out file, recorded after the download completed (16/16 files, sizes equal to the server Content-Length) and before any feature extraction or scoring. No design, criterion or code change.",
+   "source": "https://mcfp.felk.cvut.cz/publicDatasets/<folder>/<file>, local root ~/Projects/Spectra_bench_data/stratosphere/",
+   "capture_sha256": {
+    "CTU-Malware-Capture-Botnet-218-1/capture_win19.pcap": "af5a00ffc301880e7f44f2a6954674a468ecc3fcfe49a58371de8dc252be0f8f",
+    "CTU-Malware-Capture-Botnet-261-1/2017-05-15_win15.pcap": "b981419170d3f26a310c5768024acbe7a98f7d185501e97a77a89d35625f9362",
+    "CTU-Malware-Capture-Botnet-264-1/2017-06-24_win3.pcap": "a92b52e5fb9eae4983713434909f5954c8beb12876320d4b7f3f15c36ec46bcb",
+    "CTU-Malware-Capture-Botnet-322-1/2018-01-29_win6.pcap": "2ce0745dbbe611e10c8e5ba39eeeaf47758185324f9c2cd133670b863579686c",
+    "CTU-Malware-Capture-Botnet-326-1/2018-01-30_win10.pcap": "5ec0ad15e4eac30c4155fc9fe9ab66d1dd561f23e8eba029eda08ce9ad36aa48",
+    "CTU-Malware-Capture-Botnet-327-1/capture_win11.pcap": "cf478922f789926dab81f212a1a64d604b849068908c5c8885f42cdc32206ae3",
+    "CTU-Malware-Capture-Botnet-345-1/2018-04-03_win11.pcap": "d04e51c6100b65f65cc5bf01ddb44725eafa77252d6f25a60d64486f3d938c58",
+    "CTU-Malware-Capture-Botnet-346-1/2018-04-03_win12.pcap": "60701eb0ce1ebbfa3664e8c6a2572b78f6b7f4d33bab7eae1873d9eb7ccb4a02",
+    "CTU-Malware-Capture-Botnet-348-1/2018-04-04_win20.pcap": "609aadc4a81b48191a3d0e3f8787c6d137ce4bb6ba398ff3fce0fba2a98e5b00",
+    "CTU-Normal-22/2017-05-02_kali-normal.pcap": "8c03885c587e8b2f385da39e92e003aef332baffd632f5f5d2de870292542f65",
+    "CTU-Normal-25/2017-04-25_win-normal.pcap": "03b39436d513efc305286eb18b01001778ffac28a9b6d5207104bdd87b000912",
+    "CTU-Normal-29/2017-05-01_normal.pcap": "a7bbffb88a952a010edef3cef5fae9d87c5c45ec0ac4c272c156f4aa253ffe4e",
+    "CTU-Normal-30/2017-05-01_normal.pcap": "28ea56fbba088bb17fd3c6ef18c2afb421d3f9d3fb6c2f3724d5a59872723d4f",
+    "CTU-Normal-31/2017-05-01_normal.pcap": "abbff751b6819f202447ce2ad6930686cee1a1c5d4165fe650c68f17619d4c1a",
+    "CTU-Normal-32/2017-05-02_normal.pcap": "b4702f5028296fd01c69a288b37f0f10642f42403749bc6a18dd4bdc0547dfd6",
+    "CTU-Malware-Capture-Botnet-345-1/2018-04-03_win11-copy.binetflow.labeled": "f9f053a4da75c7309fe7d1d30d93db0fe07179599483e8f6ec7dc0ca0303ab48"
+   },
+   "bytes": {
+    "CTU-Malware-Capture-Botnet-218-1/capture_win19.pcap": 82658411,
+    "CTU-Malware-Capture-Botnet-261-1/2017-05-15_win15.pcap": 214320325,
+    "CTU-Malware-Capture-Botnet-264-1/2017-06-24_win3.pcap": 87242214,
+    "CTU-Malware-Capture-Botnet-322-1/2018-01-29_win6.pcap": 323699465,
+    "CTU-Malware-Capture-Botnet-326-1/2018-01-30_win10.pcap": 202194456,
+    "CTU-Malware-Capture-Botnet-327-1/capture_win11.pcap": 206480954,
+    "CTU-Malware-Capture-Botnet-345-1/2018-04-03_win11.pcap": 149958656,
+    "CTU-Malware-Capture-Botnet-346-1/2018-04-03_win12.pcap": 233499597,
+    "CTU-Malware-Capture-Botnet-348-1/2018-04-04_win20.pcap": 843279849,
+    "CTU-Normal-22/2017-05-02_kali-normal.pcap": 1716205752,
+    "CTU-Normal-25/2017-04-25_win-normal.pcap": 505548690,
+    "CTU-Normal-29/2017-05-01_normal.pcap": 457410237,
+    "CTU-Normal-30/2017-05-01_normal.pcap": 872945153,
+    "CTU-Normal-31/2017-05-01_normal.pcap": 760328169,
+    "CTU-Normal-32/2017-05-02_normal.pcap": 862264590,
+    "CTU-Malware-Capture-Botnet-345-1/2018-04-03_win11-copy.binetflow.labeled": 7820374
+   }
   }
  ],
  "owner_decisions": [
