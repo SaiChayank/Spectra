@@ -67,7 +67,23 @@
   "reporting": "the result is reported whether it passes or fails, in docs/evaluation-report.md and the model card"
  },
  "open_decisions": [],
- "amendments": [],
+ "amendments": [
+  {
+   "id": "E3-A1",
+   "date": "2026-12-12",
+   "note": "Clarifications of points the frozen text leaves open, written while the held-out captures are still downloading and before any of them is hashed or read. No design, criterion or data change.",
+   "scoring_script": "backend/scripts/bench_e3.py; tested on synthetic held-out input only; it refuses to run unless the first amendment with a capture_sha256 map hashes every held-out file and they all match.",
+   "cap_and_split": "the 20,000 cap is applied per class per capture BEFORE the 80/20 time split, each draw with a fresh numpy default_rng(1337); for HIKARI and CIC captures the calibration slice is the last 20 % of the capped flows of both classes together by flow start time",
+   "isolation_forest": "SpectraDetector(contamination=0.02, random_state=42) fitted on all bench_ctu.TRAIN benign flows (uncapped), as in report section 16",
+   "calibration": "sklearn IsotonicRegression(out_of_bounds='clip') on the HGB probabilities of the calibration slice; the operating threshold is the lowest calibrated value giving <= 1 % benign false positives there (isotonic ties may give less)",
+   "metrics_implementation": "numpy implementations of recall at FPR and ROC-AUC with the same tie rule as spectra.eval.metrics (unit-tested against it), used because the library versions are too slow for 120k negatives x 1000 resamples",
+   "era_probe": "CTU-Normal 2017 benign of bench_ctu.TRAIN + TEST_BENIGN (label 0) vs all capped CIC-2018 Bot-day non-victim flows (label 1); NOTE this pair differs in network as well as year, so the probe measures capture conditions in general",
+   "suricata": "eve.json looked up at <dir>/<folder>/<capture stem>/eve.json, else <dir>/<stem>/eve.json; missing files are counted; 'not run' if no directory is given",
+   "host_score": "max calibrated HGB probability per held-out capture (one named host per capture); reported, not gated",
+   "label_check_345": "the share of 192.168.1.121 flows whose Label contains 'Botnet' / 'Normal' / other in 2018-04-03_win11-copy.binetflow.labeled; the file is hashed in the data amendment like the pcaps",
+   "training_only_dry_run": "bench_e3.py --train-only was run on the training data (which is not held out) to check the pipeline: 313,701 training and 78,426 calibration flows; threshold 0.2698 (0.45 % benign FPR on the calibration slice); era probe ROC-AUC 0.9965. No held-out file was read."
+  }
+ ],
  "owner_decisions": [
   "2026-12-11: held-out source (A) Stratosphere Lab malware captures + matching normal captures",
   "2026-12-11: usefulness floor kept: gate part (b), recall >= 0.5 at 1 % FPR",
