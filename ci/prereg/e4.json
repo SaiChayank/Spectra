@@ -140,6 +140,15 @@
     "unit": "host; 10 positives, 14 negatives"
    },
    "expected_by_construction": "the 2 personal_periodic negatives are rare and periodic and will likely score like positives; with the gate's <= 1 false-host budget this alone can fail the gate. Recorded so the outcome is not read as a surprise either way."
+  },
+  {
+   "id": "C2",
+   "date": "2026-12-11",
+   "note": "Clarification written while set C is still being captured and unread; no design change.",
+   "E21_time": "C1 says both 'window_end ... (E21 now)' and 'exactly as bench_beacon_v2_setb.py'; the latter governs: a pair's E21 score is its LAST verdict while flows are fed in time order (set B method), 0 without a verdict.",
+   "gate_metric_impl": "recall at <= 1 false host = spectra.eval.metrics.recall_at_fpr(pos, neg, 1/negatives): rule 'flag if score >= t', ties never split.",
+   "scoring_script": "backend/scripts/bench_fusion_e4.py, committed before the run ends; tested only on synthetic input, never on set C traffic (the C1 dry run was not read).",
+   "hosts_without_external_flows": "score 0 for every detector"
   }
  ]
 }
