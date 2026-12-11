@@ -349,3 +349,25 @@ Hosts are ranked out of 41 per day (40 sampled plus the victim). A rank written 
 - **Runner bugs:** the Zeek/Suricata runner had two bugs, both fixed before any scoring. File names with spaces (the victims' captures) were skipped, and Suricata outputs of 8 hosts sampled on both days collided in one folder.
 
 **Verdict:** a weak ranking signal, not a detector. It is kept as fusion evidence; the flag stays off. Set B (CIC-IDS2017) has not been run; the owner must register to download it.
+
+## 22. E4.0 fusion (beacon x rarity): held-out set C, harmless simulator (2026-12-11): NOT MET
+
+Data: `setc-20261211T0625Z`, 10 h of TLS 1.3 traffic from 24 simulated client hosts to our own servers on an internal-only Docker network (`backend/scripts/lab/beacon_sim/setc.py`). The design was fixed in `ci/prereg/e4.json` amendment C1 before any traffic existed, and the capture hashes were recorded in amendment C3 before any detector read the data. Simulated: idealised beacons on a real network stack; this says nothing about any real C2 framework. Completeness checks all passed (24/24 captures, full 10 h, worst heartbeat skew 0.09 s, 78,860 requests and 0 client errors). Scored once with `backend/scripts/bench_fusion_e4.py` at commit c20b269, with Zeek 7.0.5 and real RITA v5.1.2 -> `docs/evidence/2026-12-11/bench/fusion-e4-setc.json`. Unit = host: 10 positives (each beaconing to its own server), 14 negatives, including 2 with a personal periodic service that the design expected fusion to flag.
+
+| Host score | ROC-AUC [95 % CI] | Recall at <= 1 false host (gate metric) |
+|---|---|---|
+| **Fused f = sqrt(b r)** | 0.929 [0.786, 1.000] | **0.5** |
+| E21 beacon alone | 0.600 [0.350, 0.814] | 0.2 |
+| E22 rarity alone | 0.821 [0.679, 0.929] | 0.0 |
+| B1 trivial count (destinations no other host uses) | 0.914 [0.771, 1.000] | 0.4 |
+| B2 RITA v5.1.2 | 0.600 [0.500, 0.750] | 0.2 |
+
+**Gate: FAIL.** The gate needs fused recall >= 0.8 and strictly above E21, E22 and RITA. The second part holds (0.5 against 0.2, 0.0 and 0.2); the first does not.
+
+What it shows:
+* **Fusion does what it was designed to do against shared periodic services.** On their own, E21 ranks negatives as high as beacons (its four highest negatives, 0.975 to 0.983, score that on the shared B3 app-polling service) and E22 ties every host that visits a rare site at 1.0. Requiring both on the same destination pushes these down: the fused ROC-AUC is 0.929 against 0.60 and 0.82, and every positive's top destination is its own C2 server.
+* **The failure is the preregistered known failure.** The frozen alert rule (b >= 0.8 and r >= 0.5 on one destination) flags all 10 positives and 2 negatives. The two false hosts are exactly the hosts with a personal periodic service (C1 `personal_periodic_negatives`), which are rare and periodic and therefore indistinguishable from a private C2 channel by these two signals. In the ranking they sit at places 6 and 7, between five positives above and five below, so the gate metric (at most one false host) stops at recall 0.5.
+* Post hoc, NOT gate evidence: without those two hosts the fused ranking separates all positives from all negatives. This only says that the remaining gap is the rare-and-periodic benign case, which the design predicted.
+* The trivial baseline B1 reaches 0.4, close to fusion, because in this lab every C2 server is used by exactly one host. That is a property of the simulator, and it limits what set C can show.
+
+Consequences: on simulated traffic, beacon x rarity fusion removes the shared periodic services that defeated E21 and RITA in §19, but a host-private periodic service looks exactly like a private C2 channel to timing and rarity. Separating them needs evidence neither signal carries (for example per-site learning of known services, or payload-free content features). The E4.0 step gate is not met, the fusion scorer stays unwired, and this cannot satisfy the docs/35 E4 engine gate in any case (no real C2 frameworks, no held-out public data).
