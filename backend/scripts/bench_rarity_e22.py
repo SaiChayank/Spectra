@@ -70,12 +70,7 @@ def ip_of(p: str) -> str | None:
 
 def all_pairs(records) -> dict:
     """Every scored pair per host (score_window keeps only the top 3), for B1's count."""
-    from spectra.modules.corr import rarity
-    keep, rarity.TOP = rarity.TOP, 10 ** 9
-    try:
-        w = score_window(records)
-    finally:
-        rarity.TOP = keep
+    w = score_window(records, top=10 ** 9)
     return {h: v["top"] for h, v in w["hosts"].items()}
 
 

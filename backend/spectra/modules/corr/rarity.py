@@ -27,7 +27,7 @@ THRESHOLD = 0.5       # reported only, not part of the ranking gate
 TOP = 3
 
 
-def score_window(records, internal_nets=INTERNAL_NETS) -> dict | None:
+def score_window(records, internal_nets=INTERNAL_NETS, top: int = TOP) -> dict | None:
     """Host scores for one window, or None when fewer than MIN_HOSTS internal hosts talk out."""
     nets = [ipaddress.ip_network(str(n).strip(), strict=False) for n in internal_nets]
 
@@ -72,5 +72,5 @@ def score_window(records, internal_nets=INTERNAL_NETS) -> dict | None:
     out = {}
     for h, ev in per_host.items():
         ev.sort(key=lambda e: (-e["score"], -e["flows"], e["dest"]))
-        out[h] = {"score": ev[0]["score"] if ev else 0.0, "alert": bool(ev) and ev[0]["score"] >= THRESHOLD, "top": ev[:TOP]}
+        out[h] = {"score": ev[0]["score"] if ev else 0.0, "alert": bool(ev) and ev[0]["score"] >= THRESHOLD, "top": ev[:top]}
     return {"N": len(hosts), "hosts": out}
