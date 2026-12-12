@@ -1,0 +1,69 @@
+{
+ "name": "E3.1 supervised learner choice, then a same-host, same-network held-out test (preregistration)",
+ "status": "FROZEN - approved by the owner in chat 2026-12-12 (D1 held-out captures, D2 gate, D3 stage 1 first). At freeze time no E3.1 code existed and no held-out pcap had been downloaded. Before the freeze only the published Argus flow files (.binetflow) and READMEs of the candidate captures were downloaded, to check what labels exist: every Label column is empty, so labels are by infection time. No feature, score or model output had been computed on any candidate capture.",
+ "frozen": "2026-12-12",
+ "plan_ref": "docs/35_threat_engine_plan.md section 6 (E3). Follows evaluation report section 23: E3 passed 2 of 5 families, but (1) the random forest beat the gated gradient-boosted model at 1 % FPR on 4 of 5 families, possibly because isotonic calibration creates ties, and (2) malware and benign came from different networks (era probe ROC-AUC 0.9965). E3 is not re-scored; this is a new experiment.",
+ "note": "Every choice below is fixed before the held-out data is read. Nothing is tuned on held-out data. Stage 1 uses training data only and is committed before any held-out pcap is downloaded. Any later change needs a committed amendment with its reason, reported next to the original result.",
+ "questions": [
+  "Q1 (learner): on training data only, which of three candidate scorers ranks unseen training groups best at 1 % FPR?",
+  "Q2 (held-out): does the selected scorer separate a real host's traffic after infection from the SAME host's traffic before infection, on the same network, for malware families it has never seen?"
+ ],
+ "model": {
+  "features": "the existing 39 flow features, unchanged since E3: sha256 of the newline-joined FEATURE_NAMES = 7d0790b7076bd52278037619bd29291b21d6ca06bc9b9811a87e8da4ed35d710; sha256 of spectra/features/extractor.py = 2f9b37c052e78d39c6c520e8b21a403e2d3c4485ce656c8a2d28b86849913c81",
+  "training_data": "exactly the E3 training set and caps (CTU-13 section 16 captures + CTU-Normal 2017, HIKARI-2021/2022, CIC-2018 Bot day; 20,000 flows per class per capture, seed 1337), and the same time-later 20 % calibration slice",
+  "candidates": {
+   "RF": "RandomForestClassifier(n_estimators=300, random_state=1337, class_weight='balanced', n_jobs=-1); score = predict_proba",
+   "HGB_raw": "HistGradientBoostingClassifier(random_state=1337, class_weight='balanced'); score = predict_proba, no calibration",
+   "HGB_iso": "the E3 model: HGB_raw followed by IsotonicRegression(out_of_bounds='clip') fitted on the calibration slice"
+  },
+  "no_tuning": "library defaults as listed; no hyperparameter search for any candidate",
+  "operating_threshold": "for the selected scorer: the lowest score giving <= 1 % benign false positives on the calibration slice (ties never split), fixed in the stage 1 amendment"
+ },
+ "stage1_selection": {
+  "data": "training data only (the calibration slice is not used for selection)",
+  "procedure": "GroupKFold(n_splits=5) with group = source capture; each candidate is trained on 4 folds and scored on the 5th; out-of-fold scores of all 5 folds are pooled",
+  "metric": "pooled out-of-fold recall at 1 % FPR, ties never split (spectra.eval.metrics rule); tie-break: pooled out-of-fold ROC-AUC",
+  "rule": "the candidate with the highest metric is selected; no other criterion",
+  "output": "committed as amendment E31-S1 (selected scorer, per-candidate metrics, fixed threshold) BEFORE any held-out pcap is downloaded"
+ },
+ "data": {
+  "held_out_source": "Stratosphere Lab mixed captures (https://mcfp.felk.cvut.cz/publicDatasets/CTU-Mixed-Capture-N/): one real Windows user, recorded for hours or days, infected part-way through, on the same host and network throughout",
+  "held_out_candidates": {
+   "CTU-Mixed-Capture-1": "2015-07-28_mixed.pcap (893,718,425 B); Bubble Dock adware; also has an after-disinfection period",
+   "CTU-Mixed-Capture-2": "2015-09-08_mixed.pcap (526,117,370 B); probably Cryptowall (README: not sure encryption happened)",
+   "CTU-Mixed-Capture-3": "2015-03-19_winnormal.pcap (183,620,969 B); adware (README: 'Adware?')",
+   "CTU-Mixed-Capture-4": "2015-03-19_capture-win.pcap (168,338,452 B); Locky ransomware",
+   "CTU-Mixed-Capture-5": "2015-03-19_winnormal.pcap (181,909,476 B); Vawtrak",
+   "CTU-Mixed-Capture-7": "capture-WinFull-2.pcap (759,843,477 B); Simda"
+  },
+  "excluded": {
+   "CTU-Mixed-Capture-6": "infected after packet 9 (README), so no clean period",
+   "CTU-Mixed-Capture-8": "infected from the start (README), so no clean period"
+  },
+  "leakage_check": "none of these families is in the E3 training data or the E3 held-out set; no file name or size matches the local training manifest",
+  "hashing": "every held-out pcap is SHA-256 hashed in a data-only amendment before any feature is extracted from it, together with the infection instants (see labels)"
+ },
+ "labels": {
+  "unit": "flows of the infected host (README 'Infected host'; 10.0.2.15 where stated, else the single internal host of the capture, named in the data amendment)",
+  "negative": "flows that START before the infection instant",
+  "positive": "flows that start after the infection instant (and, for Mixed-1, before disinfection)",
+  "dropped": "flows that start before and end after the infection instant",
+  "infection_instant": "Mixed-1..5: the first StartTime in the published <capture>.binetflow.after.infection file; Mixed-7: the timestamp of packet 165,942 (README: 'almost last normal packet: 165941'). Fixed in the data amendment before features are extracted.",
+  "control": "Mixed-1 after-disinfection flows: scored and reported as a third group; expected to score like the negatives",
+  "known_weakness": "positives are a MIXTURE: the user keeps working after infection, so many positive flows are normal traffic. Any flow-level recall is a lower bound and a perfect malware detector would not reach 1.0. Pre-infection periods of Mixed-3/4/5 are short (minutes), so their negatives are few and CIs wide.",
+  "time_confound": "before vs after also differs in time of day and user activity; the Mixed-1 disinfection control is the only direct check of this"
+ },
+ "evaluation": {
+  "primary_metric": "per capture: ROC-AUC of the selected scorer, positives vs negatives of the same host, 95 % percentile CI from 1000 bootstrap resamples (seed 1337, classes resampled separately)",
+  "secondary": "per capture: share of flows above the fixed operating threshold before and after infection (alert rate per hour as well); recall at 1 % FPR against the pooled negatives of all 6 captures; the same numbers for the two unselected candidates and for the deployed isolation forest (SpectraDetector, contamination 0.02, random_state 42, fitted as in E3); Suricata 7.0.8 + ET Open on the same pcaps",
+  "gate": "PASS iff on at least 4 of the 6 captures the selected scorer's ROC-AUC CI lower bound is above 0.5 AND its alert rate after infection is at least twice the rate before infection.",
+  "reporting": "reported whether it passes or fails, in docs/evaluation-report.md and the model card, with the mixture and time confounds stated next to the numbers"
+ },
+ "open_decisions": [],
+ "amendments": [],
+ "owner_decisions": [
+  "2026-12-12: D1 held-out set = CTU-Mixed-Capture 1, 2, 3, 4, 5, 7 (6 and 8 excluded: no clean period)",
+  "2026-12-12: D2 gate as written in evaluation.gate (ROC-AUC CI lower bound > 0.5 AND post-infection alert rate >= 2x pre-infection, on >= 4 of 6 captures); no recall floor because positives are a malware/normal mixture",
+  "2026-12-12: D3 stage 1 (learner selection on training data only) runs and is committed before any held-out pcap is downloaded"
+ ]
+}
