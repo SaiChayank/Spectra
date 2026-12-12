@@ -1,0 +1,37 @@
+  ctu ctu_normal--2017-04-18_win-normal.pcap: 17965 flows
+  ctu ctu_normal--2017-04-19_win-normal.pcap: 7823 flows
+  ctu ctu_normal--2017-04-28_normal.pcap: 16772 flows
+  ctu ctu_normal--2017-04-30_win-normal.pcap: 21007 flows
+  ctu ctu_normal--2017-05-01_normal.pcap: 11923 flows
+  ctu ctu_normal--2017-05-02_kali-normal.pcap: 11455 flows
+  ctu ctu13--botnet-capture-20110810-neris.pcap: 21254 flows
+  ctu ctu13--botnet-capture-20110811-neris.pcap: 22175 flows
+  ctu ctu_botnet--botnet-capture-20110812-rbot.pcap: 34907 flows
+  ctu ctu_botnet--botnet-capture-20110815-fast-flux.pcap: 900 flows
+  ctu ctu_botnet--capture.botnet2.infected.1.pcap: 22740 flows
+  hikari BRUTEFORCE_HTTPS__pcap__Sunday_2021-04-11_2154.pcap: 16445 labelled of 22895
+  hikari BRUTEFORCE_XML__pcap__Monday_2021-04-12_0611.pcap: 16731 labelled of 17967
+  hikari BRUTEFORCE_XML__pcap__Saturday_2021-04-17_0357.pcap: 33303 labelled of 37251
+  hikari Sunday_2022-04-10_2335_BRUTEFORCE_HTTPS_150s.pcap: 32057 labelled of 32060
+  hikari Monday_2022-04-11_0622_BRUTEFORCE_XML_150s.pcap: 20348 labelled of 20350
+  cic2018: 22 labelled captures, offset -4 h
+training flows 313701, calibration flows 78426, groups 38
+  RF fold 0: {'fold': 0, 'n_pos': 21015, 'n_neg': 41852, 'recall_at_fpr_1pct': 0.82131810611468, 'fpr_reached': 0.009605275733537226, 'roc_auc': 0.9716786250105711}
+  RF fold 1: {'fold': 1, 'n_pos': 25470, 'n_neg': 37326, 'recall_at_fpr_1pct': 0.8338829996073812, 'fpr_reached': 0.009966243369233243, 'roc_auc': 0.9689970587988416}
+  RF fold 2: {'fold': 2, 'n_pos': 32949, 'n_neg': 30092, 'recall_at_fpr_1pct': 0.5675741297156212, 'fpr_reached': 0.009936195666622358, 'roc_auc': 0.986005777412449}
+  RF fold 3: {'fold': 3, 'n_pos': 32252, 'n_neg': 30260, 'recall_at_fpr_1pct': 0.8834490884286246, 'fpr_reached': 0.007633840052875083, 'roc_auc': 0.9747101518535584}
+  RF fold 4: {'fold': 4, 'n_pos': 40854, 'n_neg': 21631, 'recall_at_fpr_1pct': 0.5582072746854653, 'fpr_reached': 0.004068235402893995, 'roc_auc': 0.9724646435330759}
+RF: OOF recall@1%FPR 0.7762 (fpr 0.0100) AUC 0.9698
+  HGB_raw fold 0: {'fold': 0, 'n_pos': 21015, 'n_neg': 41852, 'recall_at_fpr_1pct': 0.8263621222935998, 'fpr_reached': 0.0099875752652203, 'roc_auc': 0.9899567432127564}
+  HGB_raw fold 1: {'fold': 1, 'n_pos': 25470, 'n_neg': 37326, 'recall_at_fpr_1pct': 0.8318413820180605, 'fpr_reached': 0.009993034346032256, 'roc_auc': 0.9714517565403485}
+  HGB_raw fold 2: {'fold': 2, 'n_pos': 32949, 'n_neg': 30092, 'recall_at_fpr_1pct': 0.5694861756047225, 'fpr_reached': 0.009969427090256546, 'roc_auc': 0.9852917581829352}
+  HGB_raw fold 3: {'fold': 3, 'n_pos': 32252, 'n_neg': 30260, 'recall_at_fpr_1pct': 0.8585824134937369, 'fpr_reached': 0.009980171844018506, 'roc_auc': 0.9730379816693047}
+  HGB_raw fold 4: {'fold': 4, 'n_pos': 40854, 'n_neg': 21631, 'recall_at_fpr_1pct': 0.6186175160327018, 'fpr_reached': 0.004391845037215108, 'roc_auc': 0.9728017202112187}
+HGB_raw: OOF recall@1%FPR 0.7631 (fpr 0.0100) AUC 0.9713
+  HGB_iso fold 0: {'fold': 0, 'n_pos': 21015, 'n_neg': 41852, 'recall_at_fpr_1pct': 0.8263621222935998, 'fpr_reached': 0.007789352958042626, 'roc_auc': 0.9875161471638534}
+  HGB_iso fold 1: {'fold': 1, 'n_pos': 25470, 'n_neg': 37326, 'recall_at_fpr_1pct': 0.8318413820180605, 'fpr_reached': 0.008519530622086482, 'roc_auc': 0.9749938460695028}
+  HGB_iso fold 2: {'fold': 2, 'n_pos': 32949, 'n_neg': 30092, 'recall_at_fpr_1pct': 0.5648122856535859, 'fpr_reached': 0.00900571580486508, 'roc_auc': 0.98406726156331}
+  HGB_iso fold 3: {'fold': 3, 'n_pos': 32252, 'n_neg': 30260, 'recall_at_fpr_1pct': 0.8551097606349993, 'fpr_reached': 0.0085261070720423, 'roc_auc': 0.9680516382717756}
+  HGB_iso fold 4: {'fold': 4, 'n_pos': 40854, 'n_neg': 21631, 'recall_at_fpr_1pct': 0.6155088852988692, 'fpr_reached': 0.004253155193934631, 'roc_auc': 0.969777360627203}
+HGB_iso: OOF recall@1%FPR 0.7594 (fpr 0.0095) AUC 0.9716
+SELECTED RF; threshold 0.309373; wrote ../docs/evidence/2026-12-12/bench/e31-stage1.json

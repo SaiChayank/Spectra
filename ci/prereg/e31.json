@@ -60,7 +60,19 @@
   "reporting": "reported whether it passes or fails, in docs/evaluation-report.md and the model card, with the mixture and time confounds stated next to the numbers"
  },
  "open_decisions": [],
- "amendments": [],
+ "amendments": [
+  {
+   "id": "E31-S1",
+   "date": "2026-12-12",
+   "note": "Stage 1 result, committed before any held-out pcap is downloaded. Training data only (bench_e31_select.py at commit 372b3c4, evidence docs/evidence/2026-12-12/bench/e31-stage1.json).",
+   "oof_recall_at_fpr_1pct": {"RF": 0.7762, "HGB_raw": 0.7631, "HGB_iso": 0.7594},
+   "oof_roc_auc": {"RF": 0.9698, "HGB_raw": 0.9713, "HGB_iso": 0.9716},
+   "selected": "RF",
+   "operating_threshold": 0.309373,
+   "benign_fpr_on_calibration_slice": 0.0058,
+   "remark": "the three candidates are within 0.017 of each other; the selection rule is applied as written"
+  }
+ ],
  "owner_decisions": [
   "2026-12-12: D1 held-out set = CTU-Mixed-Capture 1, 2, 3, 4, 5, 7 (6 and 8 excluded: no clean period)",
   "2026-12-12: D2 gate as written in evaluation.gate (ROC-AUC CI lower bound > 0.5 AND post-infection alert rate >= 2x pre-infection, on >= 4 of 6 captures); no recall floor because positives are a malware/normal mixture",

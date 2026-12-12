@@ -1,0 +1,257 @@
+{
+ "benchmark": "E3.1 stage 1: learner selection on training data only",
+ "prereg": {
+  "path": "/home/saikrishna/Projects/Spectra/ci/prereg/e31.json",
+  "sha256": "9e3c516782ef3f988f8e61b30a609bc0c011bc3515e3f0c8b4bfcd684d88bc58"
+ },
+ "environment": {
+  "commit": "372b3c4",
+  "python": "3.13.15",
+  "numpy": "2.5.4",
+  "sklearn": "1.9.1",
+  "seed": 1337
+ },
+ "inputs_sha256": {
+  "ctu/ctu_normal--2017-04-18_win-normal.pcap": "50ccaa483200a73c87be73ce3cae95c16afe0941021ff6d5e8e1cacf5a90807b",
+  "ctu/ctu_normal--2017-04-19_win-normal.pcap": "31a9a2a88b0d24283288058f7c2dbad057e3d7d7bb2ad2427302dc954c7e1471",
+  "ctu/ctu_normal--2017-04-28_normal.pcap": "b66103fd89c8f0fc53b76e718f53320f3af27edd302c58695fc1870ede3663c5",
+  "ctu/ctu_normal--2017-04-30_win-normal.pcap": "c78a00728f115ab8fc495fd395894c43fd90cb61054eb9ef4f2d024658d5ffc5",
+  "ctu/ctu_normal--2017-05-01_normal.pcap": "a2f3e60fa0eb2a924a3795644ac09a0f1ea48c45c30ebcc663af9641580b9a5c",
+  "ctu/ctu_normal--2017-05-02_kali-normal.pcap": "53acb10b26ca6446b5bba2efd9d957a9faa15209029d58c10a8c1d1bd299c42b",
+  "ctu/ctu13--botnet-capture-20110810-neris.pcap": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+  "ctu/ctu13--botnet-capture-20110811-neris.pcap": "189b38247b614ae51feee0e75b360552eecdee0b68843b88c7d9ed88d7be7631",
+  "ctu/ctu_botnet--botnet-capture-20110812-rbot.pcap": "41880c3a3acfa5ef794abc7b9142b4b41670419c74900e1e953b4a0e75fe55ee",
+  "ctu/ctu_botnet--botnet-capture-20110815-fast-flux.pcap": "716f7c43df5df7dff5b14b0cbe4767ca85a656769864fa66b6eda59764316efc",
+  "ctu/ctu_botnet--capture.botnet2.infected.1.pcap": "c8c66b3f4a56144eb3d0246e64cf65942d92afa07d1c18019f255225f93a5974",
+  "hikari/ALLFLOWMETER_HIKARI2021.csv": "fddcf2a9fe496ed5a2306df4586f7029e2d4150b0fe7ad70337d5d63e61c645f",
+  "hikari/labels2022.csv": "bbb662754dc877d6a2ae406c9089461bff7d02766c06f86b46116a08326d686e",
+  "hikari/BRUTEFORCE_HTTPS__pcap__Sunday_2021-04-11_2154.pcap": "30520b12ce52c33604df4b6f5182723e1db2ecb04eef7c41c7c351a5ea933d4f",
+  "hikari/BRUTEFORCE_XML__pcap__Monday_2021-04-12_0611.pcap": "c2d16c3a3b17f4e2f6ce82c6dbc952af9f67ac1e864e12a02e8731a274fc7ab1",
+  "hikari/BRUTEFORCE_XML__pcap__Saturday_2021-04-17_0357.pcap": "9a8000c232b69316ea43ec657489e792db10af9894dc53b4fe28a3fd84115f80",
+  "hikari/Sunday_2022-04-10_2335_BRUTEFORCE_HTTPS_150s.pcap": "efeee340ff4b150fac3f0d538839192bf2de27c5c6c87207b20666e3280e82a2",
+  "hikari/Monday_2022-04-11_0622_BRUTEFORCE_XML_150s.pcap": "139e14e922b25f3ceadce6c1d6a26209317d42d49bb02d66dec27b757194306f",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.10": "48265cd901fe91e95b4a6552cfb822daf682b68359494ef153c9ff0278854243",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.12": "00e2d2d175de6a93821dd19961c2f00b45c39b48bb1fd2f054843b8785af03fd",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.14": "d701711685967c7564ea4442d272f877f31005ce3803ffcd6e8e7593db0b36a4",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.17": "560e8e123189a1d63a734757c2de47f2e768b2226c9097e9e54e85046be1bb48",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.23": "56fc8375d9104615ec08952bf811cc17e0579af5d2fc98e54dea669cc9d5d58e",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.26": "ed0b57eac080732e41535b0228b114a7c90a9e4da88faa140621ff8117cbeebd",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.29": "799081247a14ea82ccfda77756bc6212f428e59b474b5b18fe688326a7b4a378",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.30": "4e129df72cf04e3bc425d649bace9dddf214d25f1461de3b229aa86add0ab01b",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.6": "4e116afc21ba8b8609127c2ef476987d589851ae7bb7f258a9cec36a67de3bfd",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.8": "dfdfdf3e850e8910fc3e2cb1cd5ada03bcc68e29db78809b6c62f7fe46a70992",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.15": "e08b441c2a4c0cad757b85564f39ed16244c4569458489e60346ef145b9aab84",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.18": "5eefe0b26d37ab10a7134274bb6eca21754c8f5a428fefb136bf56f447a6a357",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.21": "bb9479fb5e88a13000c6893a09d7a664cba396d9db22c2bec53fd306afeca6f1",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.22": "4de5df26f4e0db20e5216b366983083b1cb1aa47ce435900e36f131992c09e66",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.25": "16b26ae2036c7183288d71c8660c3c0d68c5c93d2c07c9db854d8e1f74220c83",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.27": "2f820aa4b89fe2a4a996b5584711e1ac3fd2c88bc9bba82b7cc0992f5c070aa7",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.28": "8a09e5d476fa81571e49a632df8b3a78666dcdce19803fa7d714f7167835fe43",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.7": "83d8d04dea73e3a0c621f32aecc0b651ceab88e7f4ce30cd81b153324fcbc80a",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.20": "a7d589d0dd86dde58b9fa20e555fb7292ce78cf75531b5073b84380d61e4d287",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69_-_Copy.24": "f8e0382a34d000d16e13c4c14f2e952db7fc1372589b95f5d8c53696c4fb6c05",
+  "cic2018/Friday-02-03-2018__capWIN-J6GMIG1DQE5-172.31.67.62": "d611a5b53d901f6e17728f66a6485a7f97e3a63f32a40102a7e9ccdec04568f5",
+  "cic2018/Friday-02-03-2018__capWIN-J6GMIG1DQE5-172.31.67.95": "ec78c0adf63abaac2d9f3556583b30975795e1175f8e3bfa62b19e10cc47a197"
+ },
+ "training": {
+  "train_flows": 313701,
+  "calibration_flows": 78426,
+  "groups": 38,
+  "group_names": [
+   "ctu/ctu_normal--2017-04-18_win-normal.pcap",
+   "ctu/ctu_normal--2017-04-19_win-normal.pcap",
+   "ctu/ctu_normal--2017-04-28_normal.pcap",
+   "ctu/ctu_normal--2017-04-30_win-normal.pcap",
+   "ctu/ctu_normal--2017-05-01_normal.pcap",
+   "ctu/ctu_normal--2017-05-02_kali-normal.pcap",
+   "ctu/ctu13--botnet-capture-20110810-neris.pcap",
+   "ctu/ctu13--botnet-capture-20110811-neris.pcap",
+   "ctu/ctu_botnet--botnet-capture-20110812-rbot.pcap",
+   "ctu/ctu_botnet--botnet-capture-20110815-fast-flux.pcap",
+   "ctu/ctu_botnet--capture.botnet2.infected.1.pcap",
+   "hikari/BRUTEFORCE_HTTPS__pcap__Sunday_2021-04-11_2154.pcap",
+   "hikari/BRUTEFORCE_XML__pcap__Monday_2021-04-12_0611.pcap",
+   "hikari/BRUTEFORCE_XML__pcap__Saturday_2021-04-17_0357.pcap",
+   "hikari/Sunday_2022-04-10_2335_BRUTEFORCE_HTTPS_150s.pcap",
+   "hikari/Monday_2022-04-11_0622_BRUTEFORCE_XML_150s.pcap",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.10",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.12",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.14",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.17",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.23",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.26",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.29",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.30",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.6",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.8",
+   "cic2018/Friday-02-03-2018__UCAP172.31.69.15",
+   "cic2018/Friday-02-03-2018__UCAP172.31.69.18",
+   "cic2018/Friday-02-03-2018__UCAP172.31.69.21",
+   "cic2018/Friday-02-03-2018__UCAP172.31.69.22",
+   "cic2018/Friday-02-03-2018__UCAP172.31.69.25",
+   "cic2018/Friday-02-03-2018__UCAP172.31.69.27",
+   "cic2018/Friday-02-03-2018__UCAP172.31.69.28",
+   "cic2018/Friday-02-03-2018__UCAP172.31.69.7",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.20",
+   "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69_-_Copy.24",
+   "cic2018/Friday-02-03-2018__capWIN-J6GMIG1DQE5-172.31.67.62",
+   "cic2018/Friday-02-03-2018__capWIN-J6GMIG1DQE5-172.31.67.95"
+  ]
+ },
+ "selection": {
+  "procedure": "GroupKFold(5) by source capture, pooled out-of-fold recall at 1 % FPR, tie-break ROC-AUC",
+  "candidates": {
+   "RF": {
+    "oof_recall_at_fpr_1pct": 0.7762291857873345,
+    "oof_fpr_reached": 0.00999000999000999,
+    "oof_roc_auc": 0.9698361697490732,
+    "oof_distinct_scores": 676,
+    "folds": [
+     {
+      "fold": 0,
+      "n_pos": 21015,
+      "n_neg": 41852,
+      "recall_at_fpr_1pct": 0.82131810611468,
+      "fpr_reached": 0.009605275733537226,
+      "roc_auc": 0.9716786250105711
+     },
+     {
+      "fold": 1,
+      "n_pos": 25470,
+      "n_neg": 37326,
+      "recall_at_fpr_1pct": 0.8338829996073812,
+      "fpr_reached": 0.009966243369233243,
+      "roc_auc": 0.9689970587988416
+     },
+     {
+      "fold": 2,
+      "n_pos": 32949,
+      "n_neg": 30092,
+      "recall_at_fpr_1pct": 0.5675741297156212,
+      "fpr_reached": 0.009936195666622358,
+      "roc_auc": 0.986005777412449
+     },
+     {
+      "fold": 3,
+      "n_pos": 32252,
+      "n_neg": 30260,
+      "recall_at_fpr_1pct": 0.8834490884286246,
+      "fpr_reached": 0.007633840052875083,
+      "roc_auc": 0.9747101518535584
+     },
+     {
+      "fold": 4,
+      "n_pos": 40854,
+      "n_neg": 21631,
+      "recall_at_fpr_1pct": 0.5582072746854653,
+      "fpr_reached": 0.004068235402893995,
+      "roc_auc": 0.9724646435330759
+     }
+    ]
+   },
+   "HGB_raw": {
+    "oof_recall_at_fpr_1pct": 0.7631047594073685,
+    "oof_fpr_reached": 0.009996214965159065,
+    "oof_roc_auc": 0.9712934211593559,
+    "oof_distinct_scores": 47026,
+    "folds": [
+     {
+      "fold": 0,
+      "n_pos": 21015,
+      "n_neg": 41852,
+      "recall_at_fpr_1pct": 0.8263621222935998,
+      "fpr_reached": 0.0099875752652203,
+      "roc_auc": 0.9899567432127564
+     },
+     {
+      "fold": 1,
+      "n_pos": 25470,
+      "n_neg": 37326,
+      "recall_at_fpr_1pct": 0.8318413820180605,
+      "fpr_reached": 0.009993034346032256,
+      "roc_auc": 0.9714517565403485
+     },
+     {
+      "fold": 2,
+      "n_pos": 32949,
+      "n_neg": 30092,
+      "recall_at_fpr_1pct": 0.5694861756047225,
+      "fpr_reached": 0.009969427090256546,
+      "roc_auc": 0.9852917581829352
+     },
+     {
+      "fold": 3,
+      "n_pos": 32252,
+      "n_neg": 30260,
+      "recall_at_fpr_1pct": 0.8585824134937369,
+      "fpr_reached": 0.009980171844018506,
+      "roc_auc": 0.9730379816693047
+     },
+     {
+      "fold": 4,
+      "n_pos": 40854,
+      "n_neg": 21631,
+      "recall_at_fpr_1pct": 0.6186175160327018,
+      "fpr_reached": 0.004391845037215108,
+      "roc_auc": 0.9728017202112187
+     }
+    ]
+   },
+   "HGB_iso": {
+    "oof_recall_at_fpr_1pct": 0.7594139242165989,
+    "oof_fpr_reached": 0.009450177152040506,
+    "oof_roc_auc": 0.9716295502848383,
+    "oof_distinct_scores": 408,
+    "folds": [
+     {
+      "fold": 0,
+      "n_pos": 21015,
+      "n_neg": 41852,
+      "recall_at_fpr_1pct": 0.8263621222935998,
+      "fpr_reached": 0.007789352958042626,
+      "roc_auc": 0.9875161471638534
+     },
+     {
+      "fold": 1,
+      "n_pos": 25470,
+      "n_neg": 37326,
+      "recall_at_fpr_1pct": 0.8318413820180605,
+      "fpr_reached": 0.008519530622086482,
+      "roc_auc": 0.9749938460695028
+     },
+     {
+      "fold": 2,
+      "n_pos": 32949,
+      "n_neg": 30092,
+      "recall_at_fpr_1pct": 0.5648122856535859,
+      "fpr_reached": 0.00900571580486508,
+      "roc_auc": 0.98406726156331
+     },
+     {
+      "fold": 3,
+      "n_pos": 32252,
+      "n_neg": 30260,
+      "recall_at_fpr_1pct": 0.8551097606349993,
+      "fpr_reached": 0.0085261070720423,
+      "roc_auc": 0.9680516382717756
+     },
+     {
+      "fold": 4,
+      "n_pos": 40854,
+      "n_neg": 21631,
+      "recall_at_fpr_1pct": 0.6155088852988692,
+      "fpr_reached": 0.004253155193934631,
+      "roc_auc": 0.969777360627203
+     }
+    ]
+   }
+  },
+  "selected": "RF"
+ },
+ "operating_threshold": {
+  "scorer": "RF",
+  "score": 0.3093730321715452,
+  "target_benign_fpr": 0.01,
+  "benign_fpr_on_calibration_slice": 0.005833642318625634
+ }
+}
