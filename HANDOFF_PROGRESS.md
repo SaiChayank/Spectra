@@ -432,3 +432,5 @@ E3 bench script backend/scripts/bench_e3.py (+12 helper tests) written and check
 - 2026-12-12: E3.1 held-out download complete (17/17). Data amendment E31-D1: hashes, infected hosts, infection instants (cross-checked against README wall clock, all within ~15 s), before any feature extraction.
 - 2026-12-12: E3.1 stage 2 run 1 refused (exit 3) before reading held-out data: threshold check compared full precision with the 6-decimal value in E31-S1. Fixed (E31-A2); rerun.
 - 2026-12-12: E3.1 stage 2 scored once: GATE FAIL (1/6, only Mixed-4). RF AUC 0.475-0.555; RF flags 4-45% of clean pre-infection flows (vs 0.58% on calibration); only Simda shows a change (volume; HGB_raw 0.745, Suricata 20%). Report §24, model card updated. Nothing wired.
+- 2026-12-12: drafted ci/prereg/e41.json (DRAFT, uncommitted): per-host self-baseline change detection; dev on burned CTU-Mixed captures; held-out CTU-SME-11 (4 infected Windows VMs + 2 phones). Only SME-11 README and summary table read. Awaiting owner D1-D3.
+- 2026-12-12: owner approved E4.1 D1-D3; ci/prereg/e41.json FROZEN (warm-up note recorded at freeze).

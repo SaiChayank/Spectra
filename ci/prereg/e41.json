@@ -1,0 +1,85 @@
+{
+ "name": "E4.1 per-host behaviour change detection on a shared real network (preregistration)",
+ "status": "FROZEN - approved by the owner in chat 2026-12-12 (D1 held-out devices, D2 development stage first, D3 gate). At freeze time no E4.1 code existed and no held-out file had been downloaded; only the public CTU-SME-11 README and summary table had been read.",
+ "frozen": "2026-12-12",
+ "plan_ref": "docs/35_threat_engine_plan.md section 7 (E4: host risk). Follows evaluation report section 24: per-flow supervised scoring trained on public lab data did not transfer to a new network (5 of 6 same-host captures near chance; 4 % to 45 % of clean flows flagged), and the only clear effect was a host's change in traffic volume after infection (Simda). Literature (cross-dataset NIDS studies; Stratosphere Slips time windows per IP; MADE and first-seen-domain work on per-organisation baselines) points to host-level, per-site baselines.",
+ "note": "Every choice below is fixed before the held-out data is read. Nothing is tuned on held-out data. Stage 1 uses development data only and is committed before any held-out file is downloaded. Any later change needs a committed amendment with its reason, reported next to the original result.",
+ "question": "Does comparing each host with its OWN recent history (no training on any other network) find infected hosts on a real shared network at a false-alarm rate an analyst could live with?",
+ "detector": {
+  "unit": "host-window: one internal IPv4 host, one fixed time window",
+  "inputs": "Spectra flows only (metadata; no payload, no DNS parsing, which does not exist yet)",
+  "window_features": [
+   "flows: number of flows the host started",
+   "dst_ips: distinct destination IPs",
+   "new_dst_ips: destination IPs the host has not contacted in its history (all earlier windows, capped at 7 days)",
+   "new_sni: TLS server names the host has not used in its history",
+   "dst_ports: distinct destination ports",
+   "bytes_out: bytes sent by the host",
+   "dns_flows: flows to UDP or TCP port 53",
+   "failed: TCP flows with a SYN from the host and no packet back"
+  ],
+  "transform": "log1p of each count",
+  "score": "for each feature, robust z = (x - median) / (1.4826 * MAD + 1) against the same host's previous windows in its history (MAD floor 1 avoids division by zero on flat history); window score = combiner over the positive z values",
+  "warm_up": "a host's windows are not scored until it has 6 hours of history; history starts at the first flow of the host",
+  "no_learning_from_labels": "the detector never sees a label; labels are used only to score it"
+ },
+ "stage1_development": {
+  "data": "already-used data only: the 6 CTU-Mixed captures of E3.1 (now development data, burned as a test) with E31-D1 infection instants, plus the E3 Stratosphere captures as long single-host benign or infected runs",
+  "grid": {
+   "window": [
+    "5 min",
+    "15 min",
+    "60 min"
+   ],
+   "combiner": [
+    "max of positive z",
+    "sum of positive z"
+   ]
+  },
+  "selection_metric": "on the 6 mixed captures: mean over captures of the window-level ROC-AUC, after-infection windows vs before-infection windows of the same host (warm-up windows excluded)",
+  "threshold": "for the selected setting: the lowest window score giving at most 1 alert per host-day on all before-infection windows of the development captures plus the CTU-Normal E3 held-out benign captures",
+  "output": "committed as amendment E41-S1 (setting, per-setting metrics, threshold) BEFORE any held-out file is downloaded",
+  "note_at_freeze": "Because of the 6 h warm-up, Mixed-3, -4, -5 and -7 have no scored before-infection windows (their clean periods are 0.3 to 1.35 h), so the selection metric averages over the captures that have scored windows of both classes (expected: Mixed-1 and Mixed-2). The threshold uses all scored before-infection windows plus the E3 CTU-Normal held-out benign captures (22, 25, 29, 30, 31, 32). Noted at freeze, before any computation."
+ },
+ "data": {
+  "held_out_source": "CTU-SME-11 (Bendl, Valeros, Garcia 2023, Zenodo DOI 10.5281/zenodo.7958259, CC BY 4.0): 11 devices on one real network mimicking a small-medium enterprise, 7 days (2023-02-20..26); devices infected or attacked, then factory reset; per-day pcap and expert-labelled Zeek conn.log (benign / malicious / background)",
+  "held_out_selected_proposal": {
+   "infected_windows_hosts": [
+    "Experiment-VM-Microsoft-Windows7full-1 (192.168.1.105; 5.3 GB archive)",
+    "Experiment-VM-Microsoft-Windows7full-2 (192.168.1.106; 7.8 GB)",
+    "Experiment-VM-Microsoft-Windows7full-3 (192.168.1.107; 5.9 GB)",
+    "Experiment-VM-Microsoft-Windows7AD-1 (192.168.1.108; 1.6 GB)"
+   ],
+   "mostly_benign_hosts": [
+    "Hardware-Smartphone-iOS-iPhone-Xs-1 (192.168.1.102; 4.1 GB)",
+    "Hardware-Smartphone-Android-Nokia-TA1043-1 (192.168.1.103; 5.9 GB)"
+   ],
+   "excluded": {
+    "Experiment-VM-Linux-Ubuntu2204-1": "97.8 million flows (a flood), far beyond the 2 million flow budget of the flow reader; reported as excluded",
+    "Hardware-Laptop-MacOS-Macbook-Air13in2015-1": "23.7 GB archive, almost entirely benign; excluded for disk space",
+    "Honeypot devices (RaspberryPi, Chromecast, Echo)": "'malicious' there is mostly inbound Internet attack traffic against an exposed device, not an infected host behaving differently"
+   },
+   "download": "about 30.6 GB compressed; only raw/*.pcap and zeek/conn.log.labeled are extracted, each archive into its own directory"
+  },
+  "hashing": "every archive and every extracted pcap and conn.log.labeled is SHA-256 hashed in a data-only amendment before any feature is extracted"
+ },
+ "labels": {
+  "window_positive": "the host has at least one flow labelled malicious in its conn.log.labeled that starts in the window",
+  "window_negative": "the host has no malicious-labelled flow in the window (benign and background flows only)",
+  "host_infected": "a selected host with at least one positive window; the first positive window is its infection onset",
+  "known_weakness": "a window with a single malicious flow counts as positive, so some positive windows will look normal; label quality is the dataset authors' (expert labelling, not verified by us)"
+ },
+ "evaluation": {
+  "primary": "(1) host detection: for each infected host, whether at least one alert fires within 24 h after its infection onset; (2) false alarms: alerts per host-day over all negative windows of all 6 selected hosts",
+  "secondary": "window-level ROC-AUC per host and pooled (positive vs negative windows), with 95 % bootstrap CIs (1000 resamples, seed 1337, by window); time from onset to first alert; the same numbers for per-flow baselines aggregated to the window by max: the deployed isolation forest and the E3.1 random forest at their frozen thresholds; Suricata 7.0.8 + ET Open alerts aggregated to the window",
+  "gate": "PASS iff at least 3 of the 4 infected hosts are detected within 24 h of onset AND false alarms are at most 2 per host-day on negative windows.",
+  "reporting": "reported whether it passes or fails, in docs/evaluation-report.md and the model card"
+ },
+ "open_decisions": [],
+ "amendments": [],
+ "owner_decisions": [
+  "2026-12-12: D1 held-out = CTU-SME-11 Windows7full-1, -2, -3, Windows7AD-1, iPhone, Android phone (about 30.6 GB); Ubuntu VM, MacBook, honeypots excluded",
+  "2026-12-12: D2 stage 1 on the already-used CTU-Mixed captures (window 5/15/60 min, combiner max/sum), threshold at <= 1 false alert per host-day, committed before the held-out download",
+  "2026-12-12: D3 gate: >= 3 of 4 infected hosts detected within 24 h of onset AND <= 2 false alarms per host-day"
+ ]
+}
