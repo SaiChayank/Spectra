@@ -371,3 +371,36 @@ What it shows:
 * The trivial baseline B1 reaches 0.4, close to fusion, because in this lab every C2 server is used by exactly one host. That is a property of the simulator, and it limits what set C can show.
 
 Consequences: on simulated traffic, beacon x rarity fusion removes the shared periodic services that defeated E21 and RITA in §19, but a host-private periodic service looks exactly like a private C2 channel to timing and rarity. Separating them needs evidence neither signal carries (for example per-site learning of known services, or payload-free content features). The E4.0 step gate is not met, the fusion scorer stays unwired, and this cannot satisfy the docs/35 E4 engine gate in any case (no real C2 frameworks, no held-out public data).
+
+## 23. E3 supervised flow model: held-out Stratosphere malware families (2026-12-12): PASS (2 of 5 families), with strong caveats
+
+Design frozen in `ci/prereg/e3.json` (owner approved 2026-12-12) before any held-out file was read: a HistGradientBoosting classifier (HGB) on the 39 metadata features, trained on CTU-13/CTU-Normal, HIKARI-2021 and CIC-2018 Bot-day, isotonic-calibrated on the time-later 20 % of the training captures, operating threshold fixed at 1 % benign FPR on that slice (0.2698; 0.45 % reached). Held out: 9 Stratosphere MCFP captures of 5 families never seen in training (TrickBot 261-1, 327-1; Dridex 218-1, 322-1, 326-1, 346-1; Emotet 264-1; Cobalt 345-1; HTBot 348-1) and 6 CTU-Normal captures of the same era (22, 25, 29-32). File hashes were committed in amendment E3-A2 before scoring. Labels are capture-level: every flow of the named infected host counts as malicious, so recall is a lower bound. Scored with `backend/scripts/bench_e3.py` at commit 5c41a07 via `docs/evidence/2026-12-12/bench/run_e3.sh` -> `docs/evidence/2026-12-12/bench/e3.json` and `e3.stdout.txt`.
+
+**Deviation (E3-A3, owner approved).** The first run stopped on 346-1 because 345-1, 346-1 and 348-1 each end with a partial final record header (2, 14 and 14 bytes, as published). By then it had printed one result (TrickBot, below). The scoring script now reads such files to their last complete record, as Suricata does; nothing else changed. The rerun reproduced the TrickBot numbers exactly. The crashed run's output is kept as `e3.run1-crash.stdout.txt`.
+
+Per family, each against all 108,037 capped held-out benign flows. Gate metric: recall at 1 % FPR (ties never split), 95 % CI from 1000 bootstrap resamples, seed 1337.
+
+| Family (positive flows) | HGB recall@1%FPR [CI] | HGB ROC-AUC | RF recall / AUC | Isolation forest recall / AUC | Gate |
+|---|---|---|---|---|---|
+| TrickBot (40,000) | 0.072 [0.070, 0.082] | 0.931 | 0.548 / 0.850 | 0.000 / 0.805 | fail |
+| Dridex (40,476) | 0.464 [0.459, 0.520] | 0.945 | 0.748 / 0.942 | 0.000 / 0.805 | fail |
+| **Emotet** (20,000) | **0.894** [0.890, 0.898] | 0.990 | 0.508 / 0.978 | 0.000 / 0.712 | **pass** |
+| Cobalt (485) | 0.023 [0.010, 0.037] | 0.770 | 0.476 / 0.978 | 0.000 / 0.693 | fail |
+| **HTBot** (20,000) | **0.588** [0.582, 0.602] | 0.859 | 0.640 / 0.928 | 0.008 / 0.705 | **pass** |
+
+**Gate: PASS.** The gate needs at least 2 families where HGB beats the isolation forest (paired-bootstrap CI of the difference above 0) and HGB recall at 1 % FPR is at least 0.5. Emotet and HTBot meet both; the other three meet only the first.
+
+Secondary numbers (reported, not gated):
+* At the fixed operating threshold the held-out benign FPR is 0.24 % (below the 1 % target), with recall 0.015 / 0.158 / 0.563 / 0.014 / 0.519 for TrickBot / Dridex / Emotet / Cobalt / HTBot.
+* Ablation without the TLS, SNI, ALPN, handshake-timing and port features: recall 0.270 / 0.341 / 0.642 / 0.247 / 0.471. The two passing families lose a lot of recall but keep some.
+* Suricata 7.0.8 + ET Open, share of flows alerted: malware 0.3 % / 0.0 % / 15.9 % / 0.0 % / 6.3 %, benign 0.07 %.
+* Host score (max calibrated probability per host): every held-out benign host scores 0.71 or more, and 4 of 6 score 0.999 or 1.0. A host-level alert on the max flow score would flag every benign host, so this model is not usable as a host alert in this form.
+
+What it means, and what it does not:
+* **Condition (a) is weak.** The deployed isolation forest has recall 0.000 to 0.008 at 1 % FPR on every family, so "beats the isolation forest" is almost automatic. The usefulness floor (b) did the real work.
+* **Each pass rests on one capture and one host.** Emotet is 264-1 alone and HTBot is 348-1 alone. Two infected Windows hosts are thin evidence for a family-level claim.
+* **The environment confound is large.** The era probe (2017 CTU benign vs 2018 CIC benign) gives ROC-AUC 0.9965, so capture conditions alone are almost perfectly learnable from these features. The held-out malware ran on the CTU lab network (192.168.1.x), and most held-out benign ran on a VM (10.0.2.15). Some or all of the pass may come from telling these setups apart, not from recognising malware. The ablation drop and the benign host scores near 1.0 are consistent with this, but do not prove it.
+* **HGB loses to the random forest at 1 % FPR on 4 of 5 families**, even where its ROC-AUC is higher (TrickBot 0.931 vs 0.850). A likely cause, not tested: isotonic calibration maps many flows to the same value, and the metric never splits ties, so a tied block holding more than 1 % benign gives no recall. The prereg gates on the calibrated HGB, so the RF numbers are a comparison, not a result, and any change to the scored model needs a new preregistration.
+* **Cobalt labels could not be checked.** The published `2018-04-03_win11-copy.binetflow.labeled` labels all 60,493 flows "Background" (timestamps in 1970), including the 376 from 192.168.1.121. The script's built-in check reported 0 rows because it parsed the file as comma-separated while the file is tab-separated. That check is reported only, and the count above is a manual recount. Cobalt also has only 485 positive flows.
+
+Consequences: the preregistered E3 gate is met, so supervised flow scoring is worth keeping as an evidence signal. It is not evidence that Spectra detects these families in a real network: two single-host passes, an environment confound measured at AUC 0.9965, and benign hosts scoring near 1.0 all stand against that reading. Nothing is wired into alerting. The next step that would make this convincing is a held-out test where malware and benign traffic share one network (network-matched benign), preregistered before it is read.

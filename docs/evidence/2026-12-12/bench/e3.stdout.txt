@@ -1,0 +1,44 @@
+  ctu ctu_normal--2017-04-18_win-normal.pcap: 17965 flows
+  ctu ctu_normal--2017-04-19_win-normal.pcap: 7823 flows
+  ctu ctu_normal--2017-04-28_normal.pcap: 16772 flows
+  ctu ctu_normal--2017-04-30_win-normal.pcap: 21007 flows
+  ctu ctu_normal--2017-05-01_normal.pcap: 11923 flows
+  ctu ctu_normal--2017-05-02_kali-normal.pcap: 11455 flows
+  ctu ctu13--botnet-capture-20110810-neris.pcap: 21254 flows
+  ctu ctu13--botnet-capture-20110811-neris.pcap: 22175 flows
+  ctu ctu_botnet--botnet-capture-20110812-rbot.pcap: 34907 flows
+  ctu ctu_botnet--botnet-capture-20110815-fast-flux.pcap: 900 flows
+  ctu ctu_botnet--capture.botnet2.infected.1.pcap: 22740 flows
+  hikari BRUTEFORCE_HTTPS__pcap__Sunday_2021-04-11_2154.pcap: 16445 labelled of 22895
+  hikari BRUTEFORCE_XML__pcap__Monday_2021-04-12_0611.pcap: 16731 labelled of 17967
+  hikari BRUTEFORCE_XML__pcap__Saturday_2021-04-17_0357.pcap: 33303 labelled of 37251
+  hikari Sunday_2022-04-10_2335_BRUTEFORCE_HTTPS_150s.pcap: 32057 labelled of 32060
+  hikari Monday_2022-04-11_0622_BRUTEFORCE_XML_150s.pcap: 20348 labelled of 20350
+  cic2018: 22 labelled captures, offset -4 h
+training flows 313701, calibration flows 78426
+  held-out CTU-Normal-22/2017-05-02_kali-normal.pcap: 79386 host flows -> 20000
+  held-out CTU-Normal-25/2017-04-25_win-normal.pcap: 8037 host flows -> 8037
+  held-out CTU-Normal-29/2017-05-01_normal.pcap: 32498 host flows -> 20000
+  held-out CTU-Normal-30/2017-05-01_normal.pcap: 52181 host flows -> 20000
+  held-out CTU-Normal-31/2017-05-01_normal.pcap: 58293 host flows -> 20000
+  held-out CTU-Normal-32/2017-05-02_normal.pcap: 75935 host flows -> 20000
+  held-out CTU-Malware-Capture-Botnet-261-1/2017-05-15_win15.pcap: 59289 host flows -> 20000
+  held-out CTU-Malware-Capture-Botnet-327-1/capture_win11.pcap: 49314 host flows -> 20000
+  held-out CTU-Malware-Capture-Botnet-218-1/capture_win19.pcap: 7 host flows -> 7
+  held-out CTU-Malware-Capture-Botnet-322-1/2018-01-29_win6.pcap: 21862 host flows -> 20000
+  held-out CTU-Malware-Capture-Botnet-326-1/2018-01-30_win10.pcap: 8764 host flows -> 8764
+  held-out CTU-Malware-Capture-Botnet-346-1/2018-04-03_win12.pcap: 11705 host flows -> 11705
+  held-out CTU-Malware-Capture-Botnet-264-1/2017-06-24_win3.pcap: 43947 host flows -> 20000
+  held-out CTU-Malware-Capture-Botnet-345-1/2018-04-03_win11.pcap: 485 host flows -> 485
+  held-out CTU-Malware-Capture-Botnet-348-1/2018-04-04_win20.pcap: 42601 host flows -> 20000
+operating threshold 0.269786 (calibration benign FPR 0.0045); era probe AUC 0.9965
+TrickBot: HGB r@1% 0.072  RF 0.548  IF 0.000  diff 0.072 CI 0.069..0.081  AUC HGB 0.931  pass=False
+  E3-A3: 2018-04-03_win12.pcap read to its last complete record (14 trailing bytes ignored)
+Dridex: HGB r@1% 0.464  RF 0.748  IF 0.000  diff 0.464 CI 0.459..0.520  AUC HGB 0.945  pass=False
+Emotet: HGB r@1% 0.894  RF 0.508  IF 0.000  diff 0.894 CI 0.890..0.898  AUC HGB 0.990  pass=True
+  E3-A3: 2018-04-03_win11.pcap read to its last complete record (2 trailing bytes ignored)
+Cobalt: HGB r@1% 0.023  RF 0.476  IF 0.000  diff 0.023 CI 0.010..0.037  AUC HGB 0.770  pass=False
+  E3-A3: 2018-04-04_win20.pcap read to its last complete record (14 trailing bytes ignored)
+HTBot: HGB r@1% 0.588  RF 0.640  IF 0.008  diff 0.580 CI 0.574..0.595  AUC HGB 0.859  pass=True
+GATE: PASS (2 of 5 families pass)
+wrote /home/saikrishna/Projects/Spectra/docs/evidence/2026-12-12/bench/e3.json
