@@ -52,6 +52,9 @@ from sklearn.model_selection import StratifiedKFold, cross_val_score  # noqa: E4
 
 from spectra.features.extractor import FEATURE_NAMES, flows_to_matrix  # noqa: E402
 from spectra.ml.model import SpectraDetector  # noqa: E402
+from spectra.capture import open_source  # noqa: E402
+from spectra.capture.base import CaptureError  # noqa: E402
+from spectra.parse.flow import FlowTracker  # noqa: E402
 from spectra.tools import collect_flows  # noqa: E402
 
 SEED, BOOT, CAP, CAL_FRAC, FPR = 1337, 1000, 20_000, 0.2, 0.01
@@ -246,6 +249,71 @@ def git(*a: str) -> str:
     return ctu.git(*a)
 
 
+# ---------------------------------------------------------------- E3-A3: captures ending in a partial record header
+TAIL_TOLERATED: dict[str, int] = {}   # path -> trailing bytes ignored (reported)
+
+
+def partial_tail_bytes(path: str) -> int | None:
+    """Walk classic-pcap record headers only (lengths, never packet bytes). Return the number of bytes after the
+    last complete record if that remainder is a partial 16-byte record header (1..15 bytes), else None."""
+    import struct
+    size = os.path.getsize(path)
+    with open(path, "rb") as fh:
+        magic = fh.read(4)
+        if magic in (b"\xd4\xc3\xb2\xa1", b"\x4d\x3c\xb2\xa1"):
+            end = "<"
+        elif magic in (b"\xa1\xb2\xc3\xd4", b"\xa1\xb2\x3c\x4d"):
+            end = ">"
+        else:
+            return None
+        off = 24
+        while True:
+            fh.seek(off)
+            h = fh.read(16)
+            if len(h) < 16:
+                rem = size - off
+                return rem if 0 < rem < 16 else None
+            incl = struct.unpack(end + "IIII", h)[2]
+            if off + 16 + incl > size:
+                return None          # a record body is cut: not tolerated
+            off += 16 + incl
+
+
+def collect_flows_e3(path: str, idle_timeout: float = 30.0, bucket: int = 5) -> list:
+    """collect_flows, except that a capture whose ONLY defect is a partial final record header (checked by
+    partial_tail_bytes) is read up to its last complete record (amendment E3-A3). Any other read error is raised."""
+    try:
+        return collect_flows(path, max_flows=2_000_000)
+    except CaptureError as exc:
+        if "ends inside a record header" not in str(exc):
+            raise
+        tail = partial_tail_bytes(path)
+        if tail is None:
+            raise
+    flows: list = []
+    tracker = FlowTracker(idle_timeout=idle_timeout, on_complete=flows.append)
+    last = None
+    try:
+        for pkt in open_source("pcap", path=path).packets():
+            ts = float(pkt.time)
+            tracker.process(pkt, ts)
+            if last is None:
+                last = ts
+            elif ts - last >= bucket:
+                for _ in tracker.flush_expired(ts):
+                    pass
+                last = ts
+    except CaptureError as exc:
+        if "ends inside a record header" not in str(exc):
+            raise
+    list(tracker.flush_all())
+    if len(flows) > 2_000_000:
+        raise RuntimeError(f"{path}: more than 2,000,000 flows")
+    TAIL_TOLERATED[path] = tail
+    print(f"  E3-A3: {os.path.basename(path)} read to its last complete record ({tail} trailing bytes ignored)")
+    return flows
+
+
 # ---------------------------------------------------------------- flow loading (cached by SHA-256, new key ".e3.npz")
 def flows_cached(path: str, digest: str, cache: str, host: str | None = None) -> dict:
     """X, start time, 4-tuple strings for one capture (optionally only flows with `host` as an endpoint)."""
@@ -253,7 +321,7 @@ def flows_cached(path: str, digest: str, cache: str, host: str | None = None) ->
     if os.path.isfile(key):
         d = np.load(key, allow_pickle=False)
         return {"X": d["X"], "start": d["start"], "tup": d["tup"], "n_total": int(d["n_total"])}
-    flows = collect_flows(path, max_flows=2_000_000)
+    flows = collect_flows_e3(path)
     n_total = len(flows)
     if host is not None:
         flows = [f for f in flows if host in (f.src_ip, f.dst_ip)]
@@ -530,6 +598,7 @@ def main() -> int:
               f"AUC HGB {res['hgb']['roc_auc']:.3f}  pass={res['passes']}")
     report["benign_host_score_max_hgb"] = {c["rel"]: float(hgb.score(c["X"]).max()) for c in benign}
     report["held_out_counts"] = counts
+    report["e3_a3_tail_tolerated"] = {os.path.relpath(k, a.held_out): v for k, v in TAIL_TOLERATED.items()}
     report["host_readme_warnings"] = warn
     report["per_family"] = per_family
     report["gate"] = {"rule": "PASS iff >= 2 families have paired-bootstrap CI of recall@1%FPR(HGB)-recall@1%FPR(IF) lower bound > 0 "

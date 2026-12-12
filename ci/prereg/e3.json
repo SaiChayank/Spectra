@@ -124,12 +124,21 @@
     "CTU-Normal-32/2017-05-02_normal.pcap": 862264590,
     "CTU-Malware-Capture-Botnet-345-1/2018-04-03_win11-copy.binetflow.labeled": 7820374
    }
+  },
+  {
+   "id": "E3-A3",
+   "date": "2026-12-12",
+   "note": "Protocol deviation, owner approved 2026-12-12. The first scoring run (run_e3.sh) completed Suricata for all 15 pcaps, then bench_e3.py stopped with exit 1 on CTU-Malware-Capture-Botnet-346-1: the file ends inside a record header. Before stopping it had printed exactly one held-out result: TrickBot HGB recall@1%FPR 0.072 (RF 0.548, IF 0.000, paired diff CI 0.069..0.081, HGB ROC-AUC 0.931, pass=False). No other held-out result was produced or seen.",
+   "finding": "a header-only walk (record lengths, no packet bytes) shows 345-1, 346-1 and 348-1 each end with a partial final record header (2, 14 and 14 bytes); every complete record is intact; the other 12 files are clean (CTU-Normal-22 is pcapng). File sizes equal the server Content-Length, so the files are published this way.",
+   "change": "scoring script only: a capture whose ONLY defect is a partial final record header (1..15 trailing bytes after the last complete record) is read up to its last complete record, as Suricata reads it; the ignored byte counts are reported as e3_a3_tail_tolerated. Any other read error still stops the run. The production reader is unchanged and still rejects such files. Model, features, training data, calibration, threshold, metrics, gate and held-out selection are unchanged.",
+   "rerun": "bench_e3.py is run once more over everything; it is deterministic, so the TrickBot numbers above must be reproduced exactly, and the report states whether they were."
   }
  ],
  "owner_decisions": [
   "2026-12-11: held-out source (A) Stratosphere Lab malware captures + matching normal captures",
   "2026-12-11: usefulness floor kept: gate part (b), recall >= 0.5 at 1 % FPR",
-  "2026-12-12: held-out captures approved (5 families, 6 benign); strict time order dropped; era-matched, not network-matched, benign accepted and reported as a confound"
+  "2026-12-12: held-out captures approved (5 families, 6 benign); strict time order dropped; era-matched, not network-matched, benign accepted and reported as a confound",
+  "2026-12-12: captures ending in a partial final record header are read to their last complete record (E3-A3), not dropped"
  ],
  "time_order": "Requirement dropped (owner approved 2026-12-12): the Stratosphere captures (2017-2018) are OLDER than parts of the training data (HIKARI 2021/2022), so a strict time split is impossible without removing HIKARI and CIC-2018 from training. The split is by family; the era-matched benign and the era probe are the guard against capture-condition effects."
 }
