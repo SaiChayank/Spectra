@@ -1,0 +1,832 @@
+{
+ "benchmark": "E3.1 stage 2: selected supervised scorer on same-host before/after-infection captures",
+ "kind": "REAL captures (Stratosphere CTU-Mixed). Labels by infection time only: positives are a mixture of malware and the user's normal traffic; before vs after also differs in time of day.",
+ "prereg": {
+  "path": "/home/saikrishna/Projects/Spectra/ci/prereg/e31.json",
+  "sha256": "4e8464724fd47656d35a3cdb2328a7913e0d2f1d50e7853afd9c553971ad30d4"
+ },
+ "environment": {
+  "commit": "7923cd2",
+  "python": "3.13.15",
+  "numpy": "2.5.4",
+  "sklearn": "1.9.1",
+  "seed": 1337,
+  "bootstrap": 1000
+ },
+ "inputs_sha256": {
+  "ctu/ctu_normal--2017-04-18_win-normal.pcap": "50ccaa483200a73c87be73ce3cae95c16afe0941021ff6d5e8e1cacf5a90807b",
+  "ctu/ctu_normal--2017-04-19_win-normal.pcap": "31a9a2a88b0d24283288058f7c2dbad057e3d7d7bb2ad2427302dc954c7e1471",
+  "ctu/ctu_normal--2017-04-28_normal.pcap": "b66103fd89c8f0fc53b76e718f53320f3af27edd302c58695fc1870ede3663c5",
+  "ctu/ctu_normal--2017-04-30_win-normal.pcap": "c78a00728f115ab8fc495fd395894c43fd90cb61054eb9ef4f2d024658d5ffc5",
+  "ctu/ctu_normal--2017-05-01_normal.pcap": "a2f3e60fa0eb2a924a3795644ac09a0f1ea48c45c30ebcc663af9641580b9a5c",
+  "ctu/ctu_normal--2017-05-02_kali-normal.pcap": "53acb10b26ca6446b5bba2efd9d957a9faa15209029d58c10a8c1d1bd299c42b",
+  "ctu/ctu13--botnet-capture-20110810-neris.pcap": "b89cd5931f62d87ceff266568c97c6e36e56dd0330813cacadbc14a6c5576a36",
+  "ctu/ctu13--botnet-capture-20110811-neris.pcap": "189b38247b614ae51feee0e75b360552eecdee0b68843b88c7d9ed88d7be7631",
+  "ctu/ctu_botnet--botnet-capture-20110812-rbot.pcap": "41880c3a3acfa5ef794abc7b9142b4b41670419c74900e1e953b4a0e75fe55ee",
+  "ctu/ctu_botnet--botnet-capture-20110815-fast-flux.pcap": "716f7c43df5df7dff5b14b0cbe4767ca85a656769864fa66b6eda59764316efc",
+  "ctu/ctu_botnet--capture.botnet2.infected.1.pcap": "c8c66b3f4a56144eb3d0246e64cf65942d92afa07d1c18019f255225f93a5974",
+  "hikari/ALLFLOWMETER_HIKARI2021.csv": "fddcf2a9fe496ed5a2306df4586f7029e2d4150b0fe7ad70337d5d63e61c645f",
+  "hikari/labels2022.csv": "bbb662754dc877d6a2ae406c9089461bff7d02766c06f86b46116a08326d686e",
+  "hikari/BRUTEFORCE_HTTPS__pcap__Sunday_2021-04-11_2154.pcap": "30520b12ce52c33604df4b6f5182723e1db2ecb04eef7c41c7c351a5ea933d4f",
+  "hikari/BRUTEFORCE_XML__pcap__Monday_2021-04-12_0611.pcap": "c2d16c3a3b17f4e2f6ce82c6dbc952af9f67ac1e864e12a02e8731a274fc7ab1",
+  "hikari/BRUTEFORCE_XML__pcap__Saturday_2021-04-17_0357.pcap": "9a8000c232b69316ea43ec657489e792db10af9894dc53b4fe28a3fd84115f80",
+  "hikari/Sunday_2022-04-10_2335_BRUTEFORCE_HTTPS_150s.pcap": "efeee340ff4b150fac3f0d538839192bf2de27c5c6c87207b20666e3280e82a2",
+  "hikari/Monday_2022-04-11_0622_BRUTEFORCE_XML_150s.pcap": "139e14e922b25f3ceadce6c1d6a26209317d42d49bb02d66dec27b757194306f",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.10": "48265cd901fe91e95b4a6552cfb822daf682b68359494ef153c9ff0278854243",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.12": "00e2d2d175de6a93821dd19961c2f00b45c39b48bb1fd2f054843b8785af03fd",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.14": "d701711685967c7564ea4442d272f877f31005ce3803ffcd6e8e7593db0b36a4",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.17": "560e8e123189a1d63a734757c2de47f2e768b2226c9097e9e54e85046be1bb48",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.23": "56fc8375d9104615ec08952bf811cc17e0579af5d2fc98e54dea669cc9d5d58e",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.26": "ed0b57eac080732e41535b0228b114a7c90a9e4da88faa140621ff8117cbeebd",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.29": "799081247a14ea82ccfda77756bc6212f428e59b474b5b18fe688326a7b4a378",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.30": "4e129df72cf04e3bc425d649bace9dddf214d25f1461de3b229aa86add0ab01b",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.6": "4e116afc21ba8b8609127c2ef476987d589851ae7bb7f258a9cec36a67de3bfd",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.8": "dfdfdf3e850e8910fc3e2cb1cd5ada03bcc68e29db78809b6c62f7fe46a70992",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.15": "e08b441c2a4c0cad757b85564f39ed16244c4569458489e60346ef145b9aab84",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.18": "5eefe0b26d37ab10a7134274bb6eca21754c8f5a428fefb136bf56f447a6a357",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.21": "bb9479fb5e88a13000c6893a09d7a664cba396d9db22c2bec53fd306afeca6f1",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.22": "4de5df26f4e0db20e5216b366983083b1cb1aa47ce435900e36f131992c09e66",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.25": "16b26ae2036c7183288d71c8660c3c0d68c5c93d2c07c9db854d8e1f74220c83",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.27": "2f820aa4b89fe2a4a996b5584711e1ac3fd2c88bc9bba82b7cc0992f5c070aa7",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.28": "8a09e5d476fa81571e49a632df8b3a78666dcdce19803fa7d714f7167835fe43",
+  "cic2018/Friday-02-03-2018__UCAP172.31.69.7": "83d8d04dea73e3a0c621f32aecc0b651ceab88e7f4ce30cd81b153324fcbc80a",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69.20": "a7d589d0dd86dde58b9fa20e555fb7292ce78cf75531b5073b84380d61e4d287",
+  "cic2018/Friday-02-03-2018__capEC2AMAZ-O4EL3NG-172.31.69_-_Copy.24": "f8e0382a34d000d16e13c4c14f2e952db7fc1372589b95f5d8c53696c4fb6c05",
+  "cic2018/Friday-02-03-2018__capWIN-J6GMIG1DQE5-172.31.67.62": "d611a5b53d901f6e17728f66a6485a7f97e3a63f32a40102a7e9ccdec04568f5",
+  "cic2018/Friday-02-03-2018__capWIN-J6GMIG1DQE5-172.31.67.95": "ec78c0adf63abaac2d9f3556583b30975795e1175f8e3bfa62b19e10cc47a197"
+ },
+ "selected": "RF",
+ "thresholds": {
+  "RF": 0.3093730321715452,
+  "HGB_raw": 0.30736966888847655,
+  "HGB_iso": 0.26978625072212603,
+  "IF": 0.126835
+ },
+ "isolation_forest_fit": {
+  "n_train": 63567,
+  "threshold": 0.126835,
+  "train_score_mean": -0.10216,
+  "train_score_p99": 0.160471,
+  "contamination": 0.02
+ },
+ "per_capture": {
+  "CTU-Mixed-Capture-1": {
+   "host": "10.0.0.45",
+   "flows": 64094,
+   "negatives": 17396,
+   "positives": 34255,
+   "control": 12437,
+   "dropped_spanning": 6,
+   "pre_hours": 20.8015407968892,
+   "post_hours": 25.159184763630233,
+   "scorers": {
+    "RF": {
+     "roc_auc": 0.4969933704310579,
+     "roc_auc_ci95": [
+      0.4917217441423643,
+      0.5018941081353955
+     ],
+     "pre": {
+      "flows": 17396,
+      "alerts": 5294,
+      "share": 0.3043228328351345,
+      "hours": 20.8015407968892,
+      "alerts_per_hour": 254.5003782023541
+     },
+     "post": {
+      "flows": 34255,
+      "alerts": 9308,
+      "share": 0.2717267552182163,
+      "hours": 25.159184763630233,
+      "alerts_per_hour": 369.96429285958084
+     },
+     "control": {
+      "flows": 12437,
+      "alerts": 3460,
+      "share": 0.27820213877944844,
+      "hours": 16.447741681138673,
+      "alerts_per_hour": 210.36322597209377
+     },
+     "control_vs_negative_auc": {
+      "roc_auc": 0.5164754113317924,
+      "roc_auc_ci95": [
+       0.5097113596005126,
+       0.5226925424072945
+      ]
+     }
+    },
+    "HGB_raw": {
+     "roc_auc": 0.5135348896974288,
+     "roc_auc_ci95": [
+      0.5080396268850353,
+      0.5185558262646695
+     ],
+     "pre": {
+      "flows": 17396,
+      "alerts": 1422,
+      "share": 0.08174292940905956,
+      "hours": 20.8015407968892,
+      "alerts_per_hour": 68.36032070339017
+     },
+     "post": {
+      "flows": 34255,
+      "alerts": 4411,
+      "share": 0.12876952269741643,
+      "hours": 25.159184763630233,
+      "alerts_per_hour": 175.3236458749045
+     },
+     "control": {
+      "flows": 12437,
+      "alerts": 1089,
+      "share": 0.08756130899734663,
+      "hours": 16.447741681138673,
+      "alerts_per_hour": 66.2096974230087
+     },
+     "control_vs_negative_auc": {
+      "roc_auc": 0.5139602747074966,
+      "roc_auc_ci95": [
+       0.5068701555910772,
+       0.520236159015871
+      ]
+     }
+    },
+    "HGB_iso": {
+     "roc_auc": 0.5087775149782686,
+     "roc_auc_ci95": [
+      0.5038144127811516,
+      0.5130147327744499
+     ],
+     "pre": {
+      "flows": 17396,
+      "alerts": 989,
+      "share": 0.05685214991952173,
+      "hours": 20.8015407968892,
+      "alerts_per_hour": 47.544554975845905
+     },
+     "post": {
+      "flows": 34255,
+      "alerts": 3325,
+      "share": 0.09706612173405342,
+      "hours": 25.159184763630233,
+      "alerts_per_hour": 132.15849524689582
+     },
+     "control": {
+      "flows": 12437,
+      "alerts": 877,
+      "share": 0.07051539760392378,
+      "hours": 16.447741681138673,
+      "alerts_per_hour": 53.32038993570122
+     },
+     "control_vs_negative_auc": {
+      "roc_auc": 0.4891718459703265,
+      "roc_auc_ci95": [
+       0.48317910172535156,
+       0.4946125714345299
+      ]
+     }
+    },
+    "IF": {
+     "roc_auc": 0.49594663604452544,
+     "roc_auc_ci95": [
+      0.49078807151495457,
+      0.5011787506688622
+     ],
+     "pre": {
+      "flows": 17396,
+      "alerts": 2517,
+      "share": 0.14468843412278684,
+      "hours": 20.8015407968892,
+      "alerts_per_hour": 121.00065204671805
+     },
+     "post": {
+      "flows": 34255,
+      "alerts": 5108,
+      "share": 0.14911691723835938,
+      "hours": 25.159184763630233,
+      "alerts_per_hour": 203.02724623192296
+     },
+     "control": {
+      "flows": 12437,
+      "alerts": 2674,
+      "share": 0.215003618235909,
+      "hours": 16.447741681138673,
+      "alerts_per_hour": 162.57551047669904
+     },
+     "control_vs_negative_auc": {
+      "roc_auc": 0.5145931932904126,
+      "roc_auc_ci95": [
+       0.5078312122390941,
+       0.5211189712314702
+      ]
+     }
+    }
+   },
+   "passes": false,
+   "suricata_et_rules_only": {
+    "eve_json_found": true,
+    "neg": {
+     "flows": 17396,
+     "alerted": 81
+    },
+    "pos": {
+     "flows": 34255,
+     "alerted": 167
+    },
+    "control": {
+     "flows": 12437,
+     "alerted": 65
+    }
+   }
+  },
+  "CTU-Mixed-Capture-2": {
+   "host": "10.0.2.15",
+   "flows": 32605,
+   "negatives": 27040,
+   "positives": 5560,
+   "control": 0,
+   "dropped_spanning": 5,
+   "pre_hours": 47.01626306833333,
+   "post_hours": 30.27671150500001,
+   "scorers": {
+    "RF": {
+     "roc_auc": 0.5550366363713762,
+     "roc_auc_ci95": [
+      0.5469380826699587,
+      0.563757735675365
+     ],
+     "pre": {
+      "flows": 27040,
+      "alerts": 7981,
+      "share": 0.295155325443787,
+      "hours": 47.01626306833333,
+      "alerts_per_hour": 169.74977335821933
+     },
+     "post": {
+      "flows": 5560,
+      "alerts": 2223,
+      "share": 0.39982014388489207,
+      "hours": 30.27671150500001,
+      "alerts_per_hour": 73.42276916807447
+     }
+    },
+    "HGB_raw": {
+     "roc_auc": 0.4422777240485718,
+     "roc_auc_ci95": [
+      0.43405181106594015,
+      0.45071362769252055
+     ],
+     "pre": {
+      "flows": 27040,
+      "alerts": 2838,
+      "share": 0.10495562130177515,
+      "hours": 47.01626306833333,
+      "alerts_per_hour": 60.36209206748859
+     },
+     "post": {
+      "flows": 5560,
+      "alerts": 408,
+      "share": 0.07338129496402877,
+      "hours": 30.27671150500001,
+      "alerts_per_hour": 13.475703922885462
+     }
+    },
+    "HGB_iso": {
+     "roc_auc": 0.439535829546422,
+     "roc_auc_ci95": [
+      0.4314264106466306,
+      0.4479744004352731
+     ],
+     "pre": {
+      "flows": 27040,
+      "alerts": 2394,
+      "share": 0.08853550295857988,
+      "hours": 47.01626306833333,
+      "alerts_per_hour": 50.91855123663414
+     },
+     "post": {
+      "flows": 5560,
+      "alerts": 334,
+      "share": 0.060071942446043164,
+      "hours": 30.27671150500001,
+      "alerts_per_hour": 11.031581152558196
+     }
+    },
+    "IF": {
+     "roc_auc": 0.5066223300945043,
+     "roc_auc_ci95": [
+      0.49789685744008344,
+      0.5153809870003405
+     ],
+     "pre": {
+      "flows": 27040,
+      "alerts": 2755,
+      "share": 0.10188609467455621,
+      "hours": 47.01626306833333,
+      "alerts_per_hour": 58.59674547072976
+     },
+     "post": {
+      "flows": 5560,
+      "alerts": 388,
+      "share": 0.06978417266187051,
+      "hours": 30.27671150500001,
+      "alerts_per_hour": 12.81513020117539
+     }
+    }
+   },
+   "passes": false,
+   "suricata_et_rules_only": {
+    "eve_json_found": true,
+    "neg": {
+     "flows": 27040,
+     "alerted": 4087
+    },
+    "pos": {
+     "flows": 5560,
+     "alerted": 113
+    },
+    "control": {
+     "flows": 0,
+     "alerted": 0
+    }
+   }
+  },
+  "CTU-Mixed-Capture-3": {
+   "host": "10.0.2.200",
+   "flows": 4641,
+   "negatives": 3316,
+   "positives": 1324,
+   "control": 0,
+   "dropped_spanning": 1,
+   "pre_hours": 0.8522426005555556,
+   "post_hours": 0.34111160222222225,
+   "scorers": {
+    "RF": {
+     "roc_auc": 0.5008524311313088,
+     "roc_auc_ci95": [
+      0.48238707593686564,
+      0.5184987235740655
+     ],
+     "pre": {
+      "flows": 3316,
+      "alerts": 1480,
+      "share": 0.44632086851628466,
+      "hours": 0.8522426005555556,
+      "alerts_per_hour": 1736.5947196669413
+     },
+     "post": {
+      "flows": 1324,
+      "alerts": 621,
+      "share": 0.4690332326283988,
+      "hours": 0.34111160222222225,
+      "alerts_per_hour": 1820.5185515661242
+     }
+    },
+    "HGB_raw": {
+     "roc_auc": 0.44774876183951107,
+     "roc_auc_ci95": [
+      0.4297471474021407,
+      0.4655510770811847
+     ],
+     "pre": {
+      "flows": 3316,
+      "alerts": 282,
+      "share": 0.0850422195416164,
+      "hours": 0.8522426005555556,
+      "alerts_per_hour": 330.89169658518745
+     },
+     "post": {
+      "flows": 1324,
+      "alerts": 122,
+      "share": 0.09214501510574018,
+      "hours": 0.34111160222222225,
+      "alerts_per_hour": 357.6542081981758
+     }
+    },
+    "HGB_iso": {
+     "roc_auc": 0.44412846347836543,
+     "roc_auc_ci95": [
+      0.42667156221414804,
+      0.46207962674791087
+     ],
+     "pre": {
+      "flows": 3316,
+      "alerts": 210,
+      "share": 0.06332931242460796,
+      "hours": 0.8522426005555556,
+      "alerts_per_hour": 246.40871022301192
+     },
+     "post": {
+      "flows": 1324,
+      "alerts": 89,
+      "share": 0.06722054380664652,
+      "hours": 0.34111160222222225,
+      "alerts_per_hour": 260.9116764724397
+     }
+    },
+    "IF": {
+     "roc_auc": 0.5065405440617495,
+     "roc_auc_ci95": [
+      0.48760973983141337,
+      0.5247580849420005
+     ],
+     "pre": {
+      "flows": 3316,
+      "alerts": 102,
+      "share": 0.030759951749095297,
+      "hours": 0.8522426005555556,
+      "alerts_per_hour": 119.68423067974865
+     },
+     "post": {
+      "flows": 1324,
+      "alerts": 61,
+      "share": 0.04607250755287009,
+      "hours": 0.34111160222222225,
+      "alerts_per_hour": 178.8271040990879
+     }
+    }
+   },
+   "passes": false,
+   "suricata_et_rules_only": {
+    "eve_json_found": true,
+    "neg": {
+     "flows": 3316,
+     "alerted": 1
+    },
+    "pos": {
+     "flows": 1324,
+     "alerted": 0
+    },
+    "control": {
+     "flows": 0,
+     "alerted": 0
+    }
+   }
+  },
+  "CTU-Mixed-Capture-4": {
+   "host": "10.0.2.200",
+   "flows": 2342,
+   "negatives": 1032,
+   "positives": 1305,
+   "control": 0,
+   "dropped_spanning": 5,
+   "pre_hours": 0.33095565055555554,
+   "post_hours": 0.2667157936111111,
+   "scorers": {
+    "RF": {
+     "roc_auc": 0.5459866642905937,
+     "roc_auc_ci95": [
+      0.5235892066886454,
+      0.5684115952359737
+     ],
+     "pre": {
+      "flows": 1032,
+      "alerts": 350,
+      "share": 0.3391472868217054,
+      "hours": 0.33095565055555554,
+      "alerts_per_hour": 1057.5435089640434
+     },
+     "post": {
+      "flows": 1305,
+      "alerts": 620,
+      "share": 0.47509578544061304,
+      "hours": 0.2667157936111111,
+      "alerts_per_hour": 2324.5717533473107
+     }
+    },
+    "HGB_raw": {
+     "roc_auc": 0.41048405061035376,
+     "roc_auc_ci95": [
+      0.3876247438296356,
+      0.43468992248062016
+     ],
+     "pre": {
+      "flows": 1032,
+      "alerts": 55,
+      "share": 0.05329457364341085,
+      "hours": 0.33095565055555554,
+      "alerts_per_hour": 166.18540855149254
+     },
+     "post": {
+      "flows": 1305,
+      "alerts": 113,
+      "share": 0.08659003831417625,
+      "hours": 0.2667157936111111,
+      "alerts_per_hour": 423.6719485939454
+     }
+    },
+    "HGB_iso": {
+     "roc_auc": 0.4172643975170038,
+     "roc_auc_ci95": [
+      0.3950328937598384,
+      0.4421756660429475
+     ],
+     "pre": {
+      "flows": 1032,
+      "alerts": 45,
+      "share": 0.0436046511627907,
+      "hours": 0.33095565055555554,
+      "alerts_per_hour": 135.96987972394845
+     },
+     "post": {
+      "flows": 1305,
+      "alerts": 79,
+      "share": 0.06053639846743295,
+      "hours": 0.2667157936111111,
+      "alerts_per_hour": 296.19543308780254
+     }
+    },
+    "IF": {
+     "roc_auc": 0.48797484332769014,
+     "roc_auc_ci95": [
+      0.46543222251923133,
+      0.5131886898927797
+     ],
+     "pre": {
+      "flows": 1032,
+      "alerts": 36,
+      "share": 0.03488372093023256,
+      "hours": 0.33095565055555554,
+      "alerts_per_hour": 108.77590377915877
+     },
+     "post": {
+      "flows": 1305,
+      "alerts": 49,
+      "share": 0.037547892720306515,
+      "hours": 0.2667157936111111,
+      "alerts_per_hour": 183.71615470002942
+     }
+    }
+   },
+   "passes": true,
+   "suricata_et_rules_only": {
+    "eve_json_found": true,
+    "neg": {
+     "flows": 1032,
+     "alerted": 174
+    },
+    "pos": {
+     "flows": 1305,
+     "alerted": 94
+    },
+    "control": {
+     "flows": 0,
+     "alerted": 0
+    }
+   }
+  },
+  "CTU-Mixed-Capture-5": {
+   "host": "10.0.2.200",
+   "flows": 3563,
+   "negatives": 1876,
+   "positives": 1685,
+   "control": 0,
+   "dropped_spanning": 2,
+   "pre_hours": 0.2829392447222222,
+   "post_hours": 1.7557350316666667,
+   "scorers": {
+    "RF": {
+     "roc_auc": 0.5286299532435322,
+     "roc_auc_ci95": [
+      0.507822534213207,
+      0.5468551688357702
+     ],
+     "pre": {
+      "flows": 1876,
+      "alerts": 842,
+      "share": 0.4488272921108742,
+      "hours": 0.2829392447222222,
+      "alerts_per_hour": 2975.9038935254102
+     },
+     "post": {
+      "flows": 1685,
+      "alerts": 781,
+      "share": 0.4635014836795252,
+      "hours": 1.7557350316666667,
+      "alerts_per_hour": 444.82794152521984
+     }
+    },
+    "HGB_raw": {
+     "roc_auc": 0.5147471101465964,
+     "roc_auc_ci95": [
+      0.4952988870821813,
+      0.5340596192416468
+     ],
+     "pre": {
+      "flows": 1876,
+      "alerts": 163,
+      "share": 0.08688699360341151,
+      "hours": 0.2829392447222222,
+      "alerts_per_hour": 576.0954093166769
+     },
+     "post": {
+      "flows": 1685,
+      "alerts": 146,
+      "share": 0.08664688427299704,
+      "hours": 1.7557350316666667,
+      "alerts_per_hour": 83.1560556500411
+     }
+    },
+    "HGB_iso": {
+     "roc_auc": 0.5102104990098258,
+     "roc_auc_ci95": [
+      0.4909652142002999,
+      0.5292272212485685
+     ],
+     "pre": {
+      "flows": 1876,
+      "alerts": 126,
+      "share": 0.06716417910447761,
+      "hours": 0.2829392447222222,
+      "alerts_per_hour": 445.32528572945574
+     },
+     "post": {
+      "flows": 1685,
+      "alerts": 106,
+      "share": 0.0629080118694362,
+      "hours": 1.7557350316666667,
+      "alerts_per_hour": 60.37357465002984
+     }
+    },
+    "IF": {
+     "roc_auc": 0.5207871726572731,
+     "roc_auc_ci95": [
+      0.5008149165153462,
+      0.5401077486665865
+     ],
+     "pre": {
+      "flows": 1876,
+      "alerts": 63,
+      "share": 0.033582089552238806,
+      "hours": 0.2829392447222222,
+      "alerts_per_hour": 222.66264286472787
+     },
+     "post": {
+      "flows": 1685,
+      "alerts": 69,
+      "share": 0.04094955489614243,
+      "hours": 1.7557350316666667,
+      "alerts_per_hour": 39.29977972501942
+     }
+    }
+   },
+   "passes": false,
+   "suricata_et_rules_only": {
+    "eve_json_found": true,
+    "neg": {
+     "flows": 1876,
+     "alerted": 200
+    },
+    "pos": {
+     "flows": 1685,
+     "alerted": 267
+    },
+    "control": {
+     "flows": 0,
+     "alerted": 0
+    }
+   }
+  },
+  "CTU-Mixed-Capture-7": {
+   "host": "10.0.2.15",
+   "flows": 255230,
+   "negatives": 2011,
+   "positives": 253213,
+   "control": 0,
+   "dropped_spanning": 6,
+   "pre_hours": 1.345727895,
+   "post_hours": 5.597944381944445,
+   "scorers": {
+    "RF": {
+     "roc_auc": 0.4750414033883766,
+     "roc_auc_ci95": [
+      0.4674641242231715,
+      0.48250794366141997
+     ],
+     "pre": {
+      "flows": 2011,
+      "alerts": 84,
+      "share": 0.0417702635504724,
+      "hours": 1.345727895,
+      "alerts_per_hour": 62.41975091108593
+     },
+     "post": {
+      "flows": 253213,
+      "alerts": 70782,
+      "share": 0.2795354108991244,
+      "hours": 5.597944381944445,
+      "alerts_per_hour": 12644.284253394795
+     }
+    },
+    "HGB_raw": {
+     "roc_auc": 0.745292065302638,
+     "roc_auc_ci95": [
+      0.7344466332911206,
+      0.756287443895373
+     ],
+     "pre": {
+      "flows": 2011,
+      "alerts": 97,
+      "share": 0.04823470909995027,
+      "hours": 1.345727895,
+      "alerts_per_hour": 72.07995045684923
+     },
+     "post": {
+      "flows": 253213,
+      "alerts": 73817,
+      "share": 0.29152136738635065,
+      "hours": 5.597944381944445,
+      "alerts_per_hour": 13186.447553514221
+     }
+    },
+    "HGB_iso": {
+     "roc_auc": 0.689257992432427,
+     "roc_auc_ci95": [
+      0.6799975594809168,
+      0.6991934348956559
+     ],
+     "pre": {
+      "flows": 2011,
+      "alerts": 53,
+      "share": 0.026355047240179015,
+      "hours": 1.345727895,
+      "alerts_per_hour": 39.38389045580422
+     },
+     "post": {
+      "flows": 253213,
+      "alerts": 69956,
+      "share": 0.27627333509732915,
+      "hours": 5.597944381944445,
+      "alerts_per_hour": 12496.730090001502
+     }
+    },
+    "IF": {
+     "roc_auc": 0.17009047164921462,
+     "roc_auc_ci95": [
+      0.1600778097749484,
+      0.17869376880711002
+     ],
+     "pre": {
+      "flows": 2011,
+      "alerts": 124,
+      "share": 0.06166086524117355,
+      "hours": 1.345727895,
+      "alerts_per_hour": 92.14344182112684
+     },
+     "post": {
+      "flows": 253213,
+      "alerts": 591,
+      "share": 0.0023340033884516197,
+      "hours": 5.597944381944445,
+      "alerts_per_hour": 105.57446799689643
+     }
+    }
+   },
+   "passes": false,
+   "suricata_et_rules_only": {
+    "eve_json_found": true,
+    "neg": {
+     "flows": 2011,
+     "alerted": 33
+    },
+    "pos": {
+     "flows": 253213,
+     "alerted": 51791
+    },
+    "control": {
+     "flows": 0,
+     "alerted": 0
+    }
+   }
+  }
+ },
+ "pooled_recall_at_fpr_1pct": {
+  "RF": {
+   "recall_at_fpr_1pct": 0.0348285812296951,
+   "fpr_reached": 0.00928404624935923,
+   "roc_auc": 0.43543964767408133
+  },
+  "HGB_raw": {
+   "recall_at_fpr_1pct": 0.13431334961088578,
+   "fpr_reached": 0.00998652009644776,
+   "roc_auc": 0.552568859875094
+  },
+  "HGB_iso": {
+   "recall_at_fpr_1pct": 0.13415864560001614,
+   "fpr_reached": 0.009910576977843595,
+   "roc_auc": 0.5430834424813892
+  },
+  "IF": {
+   "recall_at_fpr_1pct": 0.002862024201088309,
+   "fpr_reached": 0.00998652009644776,
+   "roc_auc": 0.2679404698749589
+  }
+ },
+ "gate": {
+  "rule": "PASS iff on >= 4 of 6 captures the RF ROC-AUC CI lower bound > 0.5 AND post-infection alerts per hour >= 2.0x pre-infection (and > 0)",
+  "captures_passing": [
+   "CTU-Mixed-Capture-4"
+  ],
+  "n_passing": 1,
+  "PASS": false
+ }
+}

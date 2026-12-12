@@ -431,3 +431,4 @@ E3 bench script backend/scripts/bench_e3.py (+12 helper tests) written and check
 - 2026-12-12: E3.1 stage 2 scripts written (e31_prep.py, bench_e31.py, 5 tests) and clarification amendment E31-A1, while held-out pcaps download and before any is hashed or read.
 - 2026-12-12: E3.1 held-out download complete (17/17). Data amendment E31-D1: hashes, infected hosts, infection instants (cross-checked against README wall clock, all within ~15 s), before any feature extraction.
 - 2026-12-12: E3.1 stage 2 run 1 refused (exit 3) before reading held-out data: threshold check compared full precision with the 6-decimal value in E31-S1. Fixed (E31-A2); rerun.
+- 2026-12-12: E3.1 stage 2 scored once: GATE FAIL (1/6, only Mixed-4). RF AUC 0.475-0.555; RF flags 4-45% of clean pre-infection flows (vs 0.58% on calibration); only Simda shows a change (volume; HGB_raw 0.745, Suricata 20%). Report §24, model card updated. Nothing wired.

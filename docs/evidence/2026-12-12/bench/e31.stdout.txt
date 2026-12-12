@@ -1,0 +1,26 @@
+  ctu ctu_normal--2017-04-18_win-normal.pcap: 17965 flows
+  ctu ctu_normal--2017-04-19_win-normal.pcap: 7823 flows
+  ctu ctu_normal--2017-04-28_normal.pcap: 16772 flows
+  ctu ctu_normal--2017-04-30_win-normal.pcap: 21007 flows
+  ctu ctu_normal--2017-05-01_normal.pcap: 11923 flows
+  ctu ctu_normal--2017-05-02_kali-normal.pcap: 11455 flows
+  ctu ctu13--botnet-capture-20110810-neris.pcap: 21254 flows
+  ctu ctu13--botnet-capture-20110811-neris.pcap: 22175 flows
+  ctu ctu_botnet--botnet-capture-20110812-rbot.pcap: 34907 flows
+  ctu ctu_botnet--botnet-capture-20110815-fast-flux.pcap: 900 flows
+  ctu ctu_botnet--capture.botnet2.infected.1.pcap: 22740 flows
+  hikari BRUTEFORCE_HTTPS__pcap__Sunday_2021-04-11_2154.pcap: 16445 labelled of 22895
+  hikari BRUTEFORCE_XML__pcap__Monday_2021-04-12_0611.pcap: 16731 labelled of 17967
+  hikari BRUTEFORCE_XML__pcap__Saturday_2021-04-17_0357.pcap: 33303 labelled of 37251
+  hikari Sunday_2022-04-10_2335_BRUTEFORCE_HTTPS_150s.pcap: 32057 labelled of 32060
+  hikari Monday_2022-04-11_0622_BRUTEFORCE_XML_150s.pcap: 20348 labelled of 20350
+  cic2018: 22 labelled captures, offset -4 h
+training flows 313701; RF threshold 0.309373 reproduced
+CTU-Mixed-Capture-1: n 17396/34255  AUC 0.4969933704310579  CI [0.4917217441423643, 0.5018941081353955]  pre 254.5003782023541/h post 369.96429285958084/h  pass=False
+CTU-Mixed-Capture-2: n 27040/5560  AUC 0.5550366363713762  CI [0.5469380826699587, 0.563757735675365]  pre 169.74977335821933/h post 73.42276916807447/h  pass=False
+CTU-Mixed-Capture-3: n 3316/1324  AUC 0.5008524311313088  CI [0.48238707593686564, 0.5184987235740655]  pre 1736.5947196669413/h post 1820.5185515661242/h  pass=False
+CTU-Mixed-Capture-4: n 1032/1305  AUC 0.5459866642905937  CI [0.5235892066886454, 0.5684115952359737]  pre 1057.5435089640434/h post 2324.5717533473107/h  pass=True
+CTU-Mixed-Capture-5: n 1876/1685  AUC 0.5286299532435322  CI [0.507822534213207, 0.5468551688357702]  pre 2975.9038935254102/h post 444.82794152521984/h  pass=False
+CTU-Mixed-Capture-7: n 2011/253213  AUC 0.4750414033883766  CI [0.4674641242231715, 0.48250794366141997]  pre 62.41975091108593/h post 12644.284253394795/h  pass=False
+GATE: FAIL (1 of 6 captures)
+wrote /home/saikrishna/Projects/Spectra/docs/evidence/2026-12-12/bench/e31.json
