@@ -71,6 +71,19 @@
    "operating_threshold": 0.309373,
    "benign_fpr_on_calibration_slice": 0.0058,
    "remark": "the three candidates are within 0.017 of each other; the selection rule is applied as written"
+  },
+  {
+   "id": "E31-A1",
+   "date": "2026-12-12",
+   "note": "Clarifications of points the frozen text leaves open, written while the held-out pcaps are downloading and before any of them is hashed or read. No design, criterion or data change.",
+   "scripts": "backend/scripts/e31_prep.py (hashes, infected host, infection instants; reads only pcap record headers and the published flow files) and backend/scripts/bench_e31.py (scoring; refuses to run unless E31-S1 and a data amendment with capture_sha256, infected_host and infection_instant_pcap_s cover all 6 captures, hashes match, the feature code matches, and the recomputed RF threshold equals E31-S1's within 1e-9)",
+   "instants": "Argus text times are local time of the machine that ran Argus, so they are anchored to the pcap clock by the first packet: instant = first packet timestamp + (min StartTime of .binetflow.after.infection - min StartTime of the full .binetflow); Mixed-1 disinfection likewise from .binetflow.after.desinfection; Mixed-7 = timestamp of packet 165,942. The data amendment reports, per capture, the last before-infection StartTime relative to the instant as a check",
+   "host": "README 'Infected host' where stated; otherwise the private IPv4 address (not .1, .2 or .255) that is SrcAddr of the most flows in the full .binetflow",
+   "flow_times": "start = first packet, end = last packet of the flow (Flow.start_ts, Flow.last_ts); host flows are not capped",
+   "alert_rate": "the gate's 'alert rate' is alerts per hour: flows of the period scoring >= the frozen threshold, divided by the period length; pre period = first host flow start to the infection instant; post period = instant to disinfection (Mixed-1) or to the last host flow start. If the pre rate is 0 the post rate must be > 0. The share of flows above threshold is reported as well",
+   "bootstrap": "ROC-AUC CI: 1000 resamples, numpy default_rng(1337), positives and negatives resampled separately within the capture",
+   "unselected_and_baselines": "HGB_raw and HGB_iso use their own thresholds at <= 1 % benign FPR on the calibration slice; the isolation forest uses its contamination 0.02 threshold; Suricata 7.0.8 + ET Open (same rules as every earlier baseline) is reported as the share of negative, positive and control flows matched by an alert 4-tuple",
+   "pooled": "recall at 1 % FPR over all positives against all negatives of the 6 captures, for every scorer; reported, not gated"
   }
  ],
  "owner_decisions": [
