@@ -84,6 +84,126 @@
    "bootstrap": "ROC-AUC CI: 1000 resamples, numpy default_rng(1337), positives and negatives resampled separately within the capture",
    "unselected_and_baselines": "HGB_raw and HGB_iso use their own thresholds at <= 1 % benign FPR on the calibration slice; the isolation forest uses its contamination 0.02 threshold; Suricata 7.0.8 + ET Open (same rules as every earlier baseline) is reported as the share of negative, positive and control flows matched by an alert 4-tuple",
    "pooled": "recall at 1 % FPR over all positives against all negatives of the 6 captures, for every scorer; reported, not gated"
+  },
+  {
+   "id": "E31-D1",
+   "date": "2026-12-12",
+   "note": "Data-only amendment, written after the download completed (17/17 files, sizes equal to the server Content-Length) and before any feature extraction or scoring. Produced by backend/scripts/e31_prep.py (pcap record headers and published flow files only). No design, criterion or code change.",
+   "source": "https://mcfp.felk.cvut.cz/publicDatasets/<folder>/<file>, local root ~/Projects/Spectra_bench_data/stratosphere_mixed/",
+   "capture_sha256": {
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.binetflow": "5008ffb27b32a19a45f51201bf0bb284929e553d46fd455e1888d09c7a943abd",
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.binetflow.after.desinfection": "f7b74014e6a69b87ec4c004b63e1067e0519b12bfefc50a4b8ea6e420473b1fc",
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.binetflow.after.infection": "14b8aae8247e3a2b666a281c00aa9d0d7d2d436740c8b5fe3db76a44e1a5ce6e",
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.binetflow.before.infection": "589bc1192282d379438a379f9f96baf1eba6775fd76a3db56da91a106e792cae",
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.pcap": "30b8bf1c330825222b118205f73ecc8041ed305bfc82aed52781d998591665dd",
+    "CTU-Mixed-Capture-2/2015-09-08_mixed.binetflow": "2e2a58df9f9b757ead23732e10b0dcc95d343ca9cd217d4fca5f63a3ad259a42",
+    "CTU-Mixed-Capture-2/2015-09-08_mixed.binetflow.after.infection": "ffd38bf6da9e09f4fb181379c7155f5ad2a1934e923824529034fdbf5d09322b",
+    "CTU-Mixed-Capture-2/2015-09-08_mixed.binetflow.before.infection": "fd23a40ff32d5e5a9748c9ea222a19e1be840ae8b1ba58e47b51dffb90d01f3e",
+    "CTU-Mixed-Capture-2/2015-09-08_mixed.pcap": "2220556971047996e7452378360fb490795c0af78460cbdb58fe099ecffb2188",
+    "CTU-Mixed-Capture-3/2015-03-19_winnormal.binetflow": "868049bd9c81cef6209b002da4446f8badf6ff4f3c52b4cc1545b70e339e3765",
+    "CTU-Mixed-Capture-3/2015-03-19_winnormal.binetflow.after.infection": "7cb427c7c77cc6591d1aa8d8fe2e7b5372ed9330278226d68af81ab7b3069af3",
+    "CTU-Mixed-Capture-3/2015-03-19_winnormal.binetflow.before.infection": "a684924930d9473a8604c365c6d2df1c5308eef3e92e91a5a6866a6a2412d9ff",
+    "CTU-Mixed-Capture-3/2015-03-19_winnormal.pcap": "f660333ae82c83f774aa7c15145fd2abb1f8f7ebe9fd86ea96cd22f2a7e9819a",
+    "CTU-Mixed-Capture-4/2015-03-19_capture-win.binetflow": "af4c82a3b9c3db35e8ab066651a49266e9a5fd4049d2dbc500479fe019fb8060",
+    "CTU-Mixed-Capture-4/2015-03-19_capture-win.binetflow.after.infection": "24ff028445e2e798166ea588d712355810b40703bce2bc87b487367f9cd40d16",
+    "CTU-Mixed-Capture-4/2015-03-19_capture-win.binetflow.before.infection": "282c6747e00a9f033ac73ef946c8e2fa21b5eacec75e7988b294cbcf2f8a0312",
+    "CTU-Mixed-Capture-4/2015-03-19_capture-win.pcap": "6c9016e000d552740b6fef6f6cdf7fbda2d340c1728c64d9eaa39e9df474504c",
+    "CTU-Mixed-Capture-5/2015-03-19_winnormal.binetflow": "579e92716558f34e02bac87abc42850c9f6ceeff2ec087e3694a1d86473e59bd",
+    "CTU-Mixed-Capture-5/2015-03-19_winnormal.binetflow.after.infection": "a68995e171b83801cc639a88182935cfbf7a70587d584d353ab0231328e74178",
+    "CTU-Mixed-Capture-5/2015-03-19_winnormal.binetflow.before.infection": "3e8e2219b9c8b3945194269924b11230ac88c0a05e17ccfdb78c0b46d09c39e2",
+    "CTU-Mixed-Capture-5/2015-03-19_winnormal.pcap": "e35ca9a8323484e3f92a606bc2ca3edcd450858dda8d8a952c36a08f01ce601a",
+    "CTU-Mixed-Capture-7/capture-WinFull-2.binetflow": "d95192b84498e59104b0bf30fe169ba43bb1d0f1fbca76424b54f88afa9ecd37",
+    "CTU-Mixed-Capture-7/capture-WinFull-2.pcap": "3287e4c042b218f1b916b62b945a74738917f831311e9890d36f9e72a0f33921"
+   },
+   "bytes": {
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.binetflow": 26473618,
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.binetflow.after.desinfection": 3268374,
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.binetflow.after.infection": 12840872,
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.binetflow.before.infection": 5105127,
+    "CTU-Mixed-Capture-1/2015-07-28_mixed.pcap": 893718425,
+    "CTU-Mixed-Capture-2/2015-09-08_mixed.binetflow": 9562767,
+    "CTU-Mixed-Capture-2/2015-09-08_mixed.binetflow.after.infection": 1856984,
+    "CTU-Mixed-Capture-2/2015-09-08_mixed.binetflow.before.infection": 7705901,
+    "CTU-Mixed-Capture-2/2015-09-08_mixed.pcap": 526117370,
+    "CTU-Mixed-Capture-3/2015-03-19_winnormal.binetflow": 1440655,
+    "CTU-Mixed-Capture-3/2015-03-19_winnormal.binetflow.after.infection": 476079,
+    "CTU-Mixed-Capture-3/2015-03-19_winnormal.binetflow.before.infection": 964694,
+    "CTU-Mixed-Capture-3/2015-03-19_winnormal.pcap": 183620969,
+    "CTU-Mixed-Capture-4/2015-03-19_capture-win.binetflow": 305408,
+    "CTU-Mixed-Capture-4/2015-03-19_capture-win.binetflow.after.infection": 404946,
+    "CTU-Mixed-Capture-4/2015-03-19_capture-win.binetflow.before.infection": 340437,
+    "CTU-Mixed-Capture-4/2015-03-19_capture-win.pcap": 168338452,
+    "CTU-Mixed-Capture-5/2015-03-19_winnormal.binetflow": 964619,
+    "CTU-Mixed-Capture-5/2015-03-19_winnormal.binetflow.after.infection": 372225,
+    "CTU-Mixed-Capture-5/2015-03-19_winnormal.binetflow.before.infection": 592512,
+    "CTU-Mixed-Capture-5/2015-03-19_winnormal.pcap": 181909476,
+    "CTU-Mixed-Capture-7/capture-WinFull-2.binetflow": 24293762,
+    "CTU-Mixed-Capture-7/capture-WinFull-2.pcap": 759843477
+   },
+   "infected_host": {
+    "CTU-Mixed-Capture-1": "10.0.0.45",
+    "CTU-Mixed-Capture-2": "10.0.2.15",
+    "CTU-Mixed-Capture-3": "10.0.2.200",
+    "CTU-Mixed-Capture-4": "10.0.2.200",
+    "CTU-Mixed-Capture-5": "10.0.2.200",
+    "CTU-Mixed-Capture-7": "10.0.2.15"
+   },
+   "host_rule": {
+    "CTU-Mixed-Capture-1": "most frequent internal SrcAddr in 2015-07-28_mixed.binetflow ({'10.0.0.45': 52278, '0.0.0.0': 6})",
+    "CTU-Mixed-Capture-2": "README 'Infected host'",
+    "CTU-Mixed-Capture-3": "most frequent internal SrcAddr in 2015-03-19_winnormal.binetflow ({'10.0.2.200': 2542, '0.0.0.0': 1})",
+    "CTU-Mixed-Capture-4": "most frequent internal SrcAddr in 2015-03-19_capture-win.binetflow ({'10.0.2.200': 2922, '0.0.0.0': 2})",
+    "CTU-Mixed-Capture-5": "most frequent internal SrcAddr in 2015-03-19_winnormal.binetflow ({'10.0.2.200': 2002, '0.0.0.0': 1})",
+    "CTU-Mixed-Capture-7": "README 'Infected host'"
+   },
+   "infection_instant_pcap_s": {
+    "CTU-Mixed-Capture-1": 1437914511.7348309,
+    "CTU-Mixed-Capture-2": 169272.533584,
+    "CTU-Mixed-Capture-3": 3079.86614,
+    "CTU-Mixed-Capture-4": 1202.7244249999999,
+    "CTU-Mixed-Capture-5": 1029.150668,
+    "CTU-Mixed-Capture-7": 4857.950715
+   },
+   "disinfection_instant_pcap_s": {
+    "CTU-Mixed-Capture-1": 1438005084.79998
+   },
+   "instant_source": {
+    "CTU-Mixed-Capture-1": "t_first_packet + (min StartTime of .after.infection - min StartTime of .binetflow)",
+    "CTU-Mixed-Capture-2": "t_first_packet + (min StartTime of .after.infection - min StartTime of .binetflow)",
+    "CTU-Mixed-Capture-3": "t_first_packet + (min StartTime of .after.infection - min StartTime of .binetflow)",
+    "CTU-Mixed-Capture-4": "t_first_packet + (min StartTime of .after.infection - min StartTime of .binetflow)",
+    "CTU-Mixed-Capture-5": "t_first_packet + (min StartTime of .after.infection - min StartTime of .binetflow)",
+    "CTU-Mixed-Capture-7": "timestamp of packet 165942 (README)"
+   },
+   "checks": {
+    "CTU-Mixed-Capture-1": {
+     "before_last_start_minus_instant_s": -59.455,
+     "binetflow_first_start": "2015-07-25 17:51:36.806330",
+     "pcap_first_packet_ts": 1437839496.80633
+    },
+    "CTU-Mixed-Capture-2": {
+     "before_last_start_minus_instant_s": -20.402,
+     "binetflow_first_start": "1970-01-01 01:00:00",
+     "pcap_first_packet_ts": 2.2e-05
+    },
+    "CTU-Mixed-Capture-3": {
+     "before_last_start_minus_instant_s": -40.622,
+     "binetflow_first_start": "1970-01-01 01:00:00",
+     "pcap_first_packet_ts": 1.4e-05
+    },
+    "CTU-Mixed-Capture-4": {
+     "before_last_start_minus_instant_s": -74.795,
+     "binetflow_first_start": "1970-01-01 01:00:00",
+     "pcap_first_packet_ts": 2.4e-05
+    },
+    "CTU-Mixed-Capture-5": {
+     "before_last_start_minus_instant_s": -18.544,
+     "binetflow_first_start": "1970-01-01 01:00:00",
+     "pcap_first_packet_ts": 1.9e-05
+    }
+   },
+   "split_file_consistency": "in every split capture the before.infection flows end 18-75 s before the first after.infection flow; the files do not overlap",
+   "readme_cross_check": "README wall-clock gap from first timeline entry to infection vs computed instant: Mixed-1 infection logged just before Sun Jul 26 14:43:52 CEST vs computed 14:41:51; Mixed-2 169,262 s vs 169,273 s; Mixed-3 3,068 s vs 3,080 s; Mixed-4 1,196 s vs 1,203 s; Mixed-5 about 1,019 s (14:38:29 to 14:55:28 with a capture start just before) vs 1,029 s; Mixed-7 4,850 s vs 4,858 s. The Mixed-5 README also quotes a tcpdump line at 02:22:39 that matches none of these clocks; the split files and the README wall clock agree, so they are used."
   }
  ],
  "owner_decisions": [

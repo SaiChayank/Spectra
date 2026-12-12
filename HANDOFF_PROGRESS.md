@@ -429,3 +429,4 @@ E3 bench script backend/scripts/bench_e3.py (+12 helper tests) written and check
 - 2026-12-12: owner approved E3.1 decisions D1-D3; ci/prereg/e31.json FROZEN.
 - 2026-12-12: E3.1 stage 1 (training only): OOF recall@1%FPR RF 0.7762, HGB_raw 0.7631, HGB_iso 0.7594 -> RF selected, threshold 0.309373 (0.58% calibration benign FPR). Amendment E31-S1. Next: download + hash held-out mixed captures.
 - 2026-12-12: E3.1 stage 2 scripts written (e31_prep.py, bench_e31.py, 5 tests) and clarification amendment E31-A1, while held-out pcaps download and before any is hashed or read.
+- 2026-12-12: E3.1 held-out download complete (17/17). Data amendment E31-D1: hashes, infected hosts, infection instants (cross-checked against README wall clock, all within ~15 s), before any feature extraction.
