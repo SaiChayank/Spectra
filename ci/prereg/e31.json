@@ -204,6 +204,12 @@
    },
    "split_file_consistency": "in every split capture the before.infection flows end 18-75 s before the first after.infection flow; the files do not overlap",
    "readme_cross_check": "README wall-clock gap from first timeline entry to infection vs computed instant: Mixed-1 infection logged just before Sun Jul 26 14:43:52 CEST vs computed 14:41:51; Mixed-2 169,262 s vs 169,273 s; Mixed-3 3,068 s vs 3,080 s; Mixed-4 1,196 s vs 1,203 s; Mixed-5 about 1,019 s (14:38:29 to 14:55:28 with a capture start just before) vs 1,029 s; Mixed-7 4,850 s vs 4,858 s. The Mixed-5 README also quotes a tcpdump line at 02:22:39 that matches none of these clocks; the split files and the README wall clock agree, so they are used."
+  },
+  {
+   "id": "E31-A2",
+   "date": "2026-12-12",
+   "note": "Script fix, no design change. The first stage 2 run (run_e31.sh) completed Suricata for all 6 pcaps, then bench_e31.py refused with exit 3 BEFORE reading any held-out capture: E31-S1 records the RF threshold rounded to 6 decimals (0.309373) while the script required a match within 1e-9 of the recomputed 0.3093730321715452. No held-out flow, feature or score was computed.",
+   "change": "the check now requires the recomputed threshold to equal E31-S1's value at 6 decimals AND the full value in docs/evidence/2026-12-12/bench/e31-stage1.json within 1e-12; scoring uses the recomputed full-precision value. Suricata outputs of the first run are reused."
   }
  ],
  "owner_decisions": [

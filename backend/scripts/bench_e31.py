@@ -145,8 +145,11 @@ def main() -> int:
                "HGB_iso": hgb_iso.score, "IF": lambda X: np.asarray(iso._raw(X), float)}
     thresholds = {k: e3.threshold_at_fpr(scorers[k](tr["Xcal"])[tr["ycal"] == 0], e3.FPR) for k in ("RF", "HGB_raw", "HGB_iso")}
     thresholds["IF"] = float(iso_fit["threshold"]) if "threshold" in iso_fit else None
-    if abs(thresholds[chosen] - thr_frozen) > 1e-9:
-        print(f"refusing: recomputed {chosen} threshold {thresholds[chosen]} != frozen {thr_frozen}", file=sys.stderr)
+    # E31-A2: E31-S1 records the threshold rounded to 6 decimals; the stage 1 evidence file holds the full value.
+    ev = json.load(open(os.path.join(os.path.dirname(e3.BACKEND), "docs", "evidence", "2026-12-12", "bench", "e31-stage1.json")))
+    thr_full = float(ev["operating_threshold"]["score"])
+    if round(thresholds[chosen], 6) != round(thr_frozen, 6) or abs(thresholds[chosen] - thr_full) > 1e-12:
+        print(f"refusing: recomputed {chosen} threshold {thresholds[chosen]} != frozen {thr_frozen} / {thr_full}", file=sys.stderr)
         return 3
     print(f"training flows {len(tr['ytr'])}; {chosen} threshold {thr_frozen:.6f} reproduced", file=sys.stderr, flush=True)
 

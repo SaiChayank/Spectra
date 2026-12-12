@@ -1,0 +1,18 @@
+  ctu ctu_normal--2017-04-18_win-normal.pcap: 17965 flows
+  ctu ctu_normal--2017-04-19_win-normal.pcap: 7823 flows
+  ctu ctu_normal--2017-04-28_normal.pcap: 16772 flows
+  ctu ctu_normal--2017-04-30_win-normal.pcap: 21007 flows
+  ctu ctu_normal--2017-05-01_normal.pcap: 11923 flows
+  ctu ctu_normal--2017-05-02_kali-normal.pcap: 11455 flows
+  ctu ctu13--botnet-capture-20110810-neris.pcap: 21254 flows
+  ctu ctu13--botnet-capture-20110811-neris.pcap: 22175 flows
+  ctu ctu_botnet--botnet-capture-20110812-rbot.pcap: 34907 flows
+  ctu ctu_botnet--botnet-capture-20110815-fast-flux.pcap: 900 flows
+  ctu ctu_botnet--capture.botnet2.infected.1.pcap: 22740 flows
+  hikari BRUTEFORCE_HTTPS__pcap__Sunday_2021-04-11_2154.pcap: 16445 labelled of 22895
+  hikari BRUTEFORCE_XML__pcap__Monday_2021-04-12_0611.pcap: 16731 labelled of 17967
+  hikari BRUTEFORCE_XML__pcap__Saturday_2021-04-17_0357.pcap: 33303 labelled of 37251
+  hikari Sunday_2022-04-10_2335_BRUTEFORCE_HTTPS_150s.pcap: 32057 labelled of 32060
+  hikari Monday_2022-04-11_0622_BRUTEFORCE_XML_150s.pcap: 20348 labelled of 20350
+  cic2018: 22 labelled captures, offset -4 h
+refusing: recomputed RF threshold 0.3093730321715452 != frozen 0.309373

@@ -1,0 +1,8 @@
+suricata CTU-Mixed-Capture-1/2015-07-28_mixed exit=0 alerts=1875
+suricata CTU-Mixed-Capture-2/2015-09-08_mixed exit=0 alerts=92533
+suricata CTU-Mixed-Capture-3/2015-03-19_winnormal exit=0 alerts=1646
+suricata CTU-Mixed-Capture-4/2015-03-19_capture-win exit=0 alerts=371
+suricata CTU-Mixed-Capture-5/2015-03-19_winnormal exit=0 alerts=393
+suricata CTU-Mixed-Capture-7/capture-WinFull-2 exit=0 alerts=53059
+SURICATA DONE 2026-12-12T06:13:32Z
+BENCH exit=3 2026-12-12T06:14:32Z
